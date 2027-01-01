@@ -1,0 +1,44 @@
+{
+  "replicaDistribution": {
+    "ab0aaeb6a5c0": 20,
+    "2834adbc43e9": 20
+  },
+  "cacheAndHistory": {
+    "folio": "redis-myclu5t3",
+    "coldVersion": 0,
+    "warmVersion": 0,
+    "commitVersion": 1,
+    "afterCommitVersion": 1,
+    "historicalV0Version": 0,
+    "liveAfterHistVersion": 1,
+    "nodesSeen": [
+      "ab0aaeb6a5c0",
+      "2834adbc43e9"
+    ]
+  },
+  "redisKeys": [
+    "folio:redis-myclu5t3:live",
+    "folio:redis-myclu5t3:v:0"
+  ],
+  "rehearsalFolio": "pg-hearing-myclu67p",
+  "rehearsalEventCount": 7,
+  "journalImmutability": {
+    "updateBlocked": true,
+    "deleteBlocked": true
+  },
+  "lockTimeoutDemo": "SET\nBEGIN\nERROR:  canceling statement due to lock timeout\nBEGIN\n pg_advisory_xact_lock \n-----------------------\n \n(1 row)\n\n pg_sleep \n----------\n \n(1 row)\n\nCOMMIT",
+  "explainAnalyze": "QUERY PLAN                                                                 \n-------------------------------------------------------------------------------------------------------------------------------------------\n Sort  (cost=46.77..46.82 rows=20 width=141) (actual time=0.738..0.739 rows=20 loops=1)\n   Sort Key: version\n   Sort Method: quicksort  Memory: 26kB\n   ->  Bitmap Heap Scan on decision  (cost=4.44..46.34 rows=20 width=141) (actual time=0.170..0.234 rows=20 loops=1)\n         Recheck Cond: ((folio)::text = 'syn-42'::text)\n         Heap Blocks: exact=20\n         ->  Bitmap Index Scan on idx_decision_folio_version  (cost=0.00..4.43 rows=20 width=0) (actual time=0.134..0.134 rows=20 loops=1)\n               Index Cond: ((folio)::text = 'syn-42'::text)\n Planning Time: 1.055 ms\n Execution Time: 0.862 ms\n(10 rows)",
+  "backupAndRestore": {
+    "dumpBytes": 491010,
+    "restoredDecisionRowsForRehearsal": "count \n-------\n     7\n(1 row)",
+    "replayOk": true
+  },
+  "redisDownFallback": {
+    "readOk": true,
+    "readStatus": 200,
+    "writeOk": true,
+    "writeStatus": 201,
+    "writeVersion": 1
+  },
+  "prometheusTargetsUrl": "http://127.0.0.1:9090/api/v1/targets"
+}

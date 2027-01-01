@@ -1,0 +1,59 @@
+﻿{
+    "status":  "success",
+    "data":  {
+                 "activeTargets":  [
+                                       {
+                                           "discoveredLabels":  {
+                                                                    "__address__":  "east:3000",
+                                                                    "__metrics_path__":  "/metrics",
+                                                                    "__scheme__":  "http",
+                                                                    "__scrape_interval__":  "5s",
+                                                                    "__scrape_timeout__":  "5s",
+                                                                    "job":  "palimpsest"
+                                                                },
+                                           "labels":  {
+                                                          "instance":  "east:3000",
+                                                          "job":  "palimpsest"
+                                                      },
+                                           "scrapePool":  "palimpsest",
+                                           "scrapeUrl":  "http://east:3000/metrics",
+                                           "globalUrl":  "http://east:3000/metrics",
+                                           "lastError":  "",
+                                           "lastScrape":  "2027-01-01T06:22:17.291564854Z",
+                                           "lastScrapeDuration":  0.003090115,
+                                           "health":  "up",
+                                           "scrapeInterval":  "5s",
+                                           "scrapeTimeout":  "5s"
+                                       },
+                                       {
+                                           "discoveredLabels":  {
+                                                                    "__address__":  "west:3000",
+                                                                    "__metrics_path__":  "/metrics",
+                                                                    "__scheme__":  "http",
+                                                                    "__scrape_interval__":  "5s",
+                                                                    "__scrape_timeout__":  "5s",
+                                                                    "job":  "palimpsest"
+                                                                },
+                                           "labels":  {
+                                                          "instance":  "west:3000",
+                                                          "job":  "palimpsest"
+                                                      },
+                                           "scrapePool":  "palimpsest",
+                                           "scrapeUrl":  "http://west:3000/metrics",
+                                           "globalUrl":  "http://west:3000/metrics",
+                                           "lastError":  "Get \"http://west:3000/metrics\": context deadline exceeded",
+                                           "lastScrape":  "2027-01-01T06:22:12.587913215Z",
+                                           "lastScrapeDuration":  5.001237117,
+                                           "health":  "down",
+                                           "scrapeInterval":  "5s",
+                                           "scrapeTimeout":  "5s"
+                                       }
+                                   ],
+                 "droppedTargets":  [
+
+                                    ],
+                 "droppedTargetCounts":  {
+                                             "palimpsest":  0
+                                         }
+             }
+}

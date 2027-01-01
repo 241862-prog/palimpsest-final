@@ -1,0 +1,23 @@
+﻿{
+    "status":  "success",
+    "data":  {
+                 "alerts":  [
+                                {
+                                    "labels":  {
+                                                   "alertname":  "PalimpsestReplicaDown",
+                                                   "instance":  "west:3000",
+                                                   "job":  "palimpsest",
+                                                   "severity":  "critical"
+                                               },
+                                    "annotations":  {
+                                                        "description":  "Loss of redundancy: scrape target west:3000 has been unreachable for 10s.",
+                                                        "recovery":  "Restore the replica container and confirm up{job=\u0027palimpsest\u0027} == 1 for both east and west.",
+                                                        "summary":  "Palimpsest API replica west:3000 is down"
+                                                    },
+                                    "state":  "pending",
+                                    "activeAt":  "2027-01-01T06:22:04.765188402Z",
+                                    "value":  "0e+00"
+                                }
+                            ]
+             }
+}

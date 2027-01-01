@@ -52,7 +52,13 @@ export type Reading = {
   answer: string;
   revision: number;
   reason?: string;
-  history?: { answer: string; revision: number; reason?: string; by?: string; at?: string }[];
+  history?: {
+    answer: string;
+    revision: number;
+    reason?: string;
+    by?: string;
+    at?: string;
+  }[];
 };
 
 export type Position = { budget: number; readings: Reading[] };
@@ -141,18 +147,27 @@ export function validateCollection(col: Collection): {
   }
   const fragIds = new Set<string>();
   for (const f of col.fragments) {
-    if (!f.id || fragIds.has(f.id)) errors.push(`Duplicate or empty fragment id: ${f.id}`);
+    if (!f.id || fragIds.has(f.id))
+      errors.push(`Duplicate or empty fragment id: ${f.id}`);
     fragIds.add(f.id);
     if (typeof f.marks !== "string" || f.marks.length !== 2) {
       errors.push(`Fragment ${f.id} marks must be 2 characters`);
     }
-    if (!Array.isArray(f.slots) || !f.slots.length || f.slots.some((sl) => !Number.isInteger(sl) || sl < 0 || sl >= col.length)) {
+    if (
+      !Array.isArray(f.slots) ||
+      !f.slots.length ||
+      f.slots.some((sl) => !Number.isInteger(sl) || sl < 0 || sl >= col.length)
+    ) {
       errors.push(`Fragment ${f.id} has invalid slots`);
     }
-    if (typeof f.ink !== "number" || f.ink < 0 || f.ink > 100) errors.push(`Fragment ${f.id} ink out of range`);
-    if (typeof f.fibres !== "number" || f.fibres < 0 || f.fibres > 100) errors.push(`Fragment ${f.id} fibres out of range`);
-    if (typeof f.level !== "number" || f.level < 0 || f.level > 25) errors.push(`Fragment ${f.id} level out of range`);
-    if (typeof f.turn !== "boolean") errors.push(`Fragment ${f.id} turn must be boolean`);
+    if (typeof f.ink !== "number" || f.ink < 0 || f.ink > 100)
+      errors.push(`Fragment ${f.id} ink out of range`);
+    if (typeof f.fibres !== "number" || f.fibres < 0 || f.fibres > 100)
+      errors.push(`Fragment ${f.id} fibres out of range`);
+    if (typeof f.level !== "number" || f.level < 0 || f.level > 25)
+      errors.push(`Fragment ${f.id} level out of range`);
+    if (typeof f.turn !== "boolean")
+      errors.push(`Fragment ${f.id} turn must be boolean`);
   }
   for (const req of ["A", "B", "Q", "N"]) {
     if (!fragIds.has(req)) errors.push(`Missing required fragment ${req}`);
@@ -162,8 +177,10 @@ export function validateCollection(col: Collection): {
   } else {
     for (const c of col.cards) {
       if (!c.box || typeof c.box !== "string") errors.push("Card missing box");
-      if (!["upper", "same", "turned", "before"].includes(c.kind)) errors.push(`Invalid card kind: ${c.kind}`);
-      if (!fragIds.has(c.a)) errors.push(`Card references unknown fragment ${c.a}`);
+      if (!["upper", "same", "turned", "before"].includes(c.kind))
+        errors.push(`Invalid card kind: ${c.kind}`);
+      if (!fragIds.has(c.a))
+        errors.push(`Card references unknown fragment ${c.a}`);
       if ((c.kind === "same" || c.kind === "before") && !fragIds.has(c.b)) {
         errors.push(`Card references unknown fragment ${c.b}`);
       }
@@ -175,12 +192,17 @@ export function validateCollection(col: Collection): {
   } else {
     const testIds = new Set<string>();
     for (const t of col.tests) {
-      if (!t.id || testIds.has(t.id)) errors.push(`Duplicate or empty test id: ${t.id}`);
+      if (!t.id || testIds.has(t.id))
+        errors.push(`Duplicate or empty test id: ${t.id}`);
       testIds.add(t.id);
-      if (!Number.isInteger(t.cost) || t.cost <= 0) errors.push(`Test ${t.id} cost must be a positive integer`);
-      if (!Array.isArray(t.patches) || !t.patches.length) errors.push(`Test ${t.id} must require at least one patch`);
-      if (!["upper", "same", "turned", "before"].includes(t.kind)) errors.push(`Test ${t.id} invalid kind`);
-      if (!fragIds.has(t.a)) errors.push(`Test ${t.id} references unknown fragment ${t.a}`);
+      if (!Number.isInteger(t.cost) || t.cost <= 0)
+        errors.push(`Test ${t.id} cost must be a positive integer`);
+      if (!Array.isArray(t.patches) || !t.patches.length)
+        errors.push(`Test ${t.id} must require at least one patch`);
+      if (!["upper", "same", "turned", "before"].includes(t.kind))
+        errors.push(`Test ${t.id} invalid kind`);
+      if (!fragIds.has(t.a))
+        errors.push(`Test ${t.id} references unknown fragment ${t.a}`);
       if ((t.kind === "same" || t.kind === "before") && !fragIds.has(t.b)) {
         errors.push(`Test ${t.id} references unknown fragment ${t.b}`);
       }
@@ -206,7 +228,10 @@ export function probability(
   s: { ink: number; fibres: number; gap: number },
   m: SeamModel = model,
 ): number {
-  if (m.method === "constant" || (m.w.length === 1 && m.constant !== undefined)) {
+  if (
+    m.method === "constant" ||
+    (m.w.length === 1 && m.constant !== undefined)
+  ) {
     return clampProb(m.constant ?? m.w[0]);
   }
   const x = featurize(s, m);
@@ -244,7 +269,13 @@ export const join = (left: string, right: string): boolean => {
   return left === "?" || right === "?" || left === right;
 };
 
-function edge(a: Tile, b: Tile, row: number, col: number, m: SeamModel): SeamInfo {
+function edge(
+  a: Tile,
+  b: Tile,
+  row: number,
+  col: number,
+  m: SeamModel,
+): SeamInfo {
   const x = {
     ink: 100 - Math.abs(a.ink - b.ink),
     fibres: 100 - Math.abs(a.fibres - b.fibres),
@@ -337,7 +368,9 @@ export function enumerateWorlds(
     }
   }
   visit(0);
-  return out.sort((a, b) => b.score - a.score || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  return out.sort(
+    (a, b) => b.score - a.score || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0),
+  );
 }
 
 const defaultWorlds = enumerateWorlds(collection, model);
@@ -365,7 +398,10 @@ export function getWorlds(
   return w;
 }
 
-export function survivorsFrom(allWorlds: World[], readings: Reading[]): World[] {
+export function survivorsFrom(
+  allWorlds: World[],
+  readings: Reading[],
+): World[] {
   return allWorlds.filter((w) =>
     readings.every(
       (r) => r.answer === "blank" || w.answers[r.test] === r.answer,
@@ -411,7 +447,11 @@ export function explainPlacement(
       key: String(key ?? ""),
       reasons: ["Key must have Dawn and Dusk separated by '/'"],
       world: null,
-      violations: { physical: ["Missing '/' row separator"], boxes, readings: readingIssues },
+      violations: {
+        physical: ["Missing '/' row separator"],
+        boxes,
+        readings: readingIssues,
+      },
     };
   }
   const parts = key.split("/");
@@ -421,7 +461,11 @@ export function explainPlacement(
       key,
       reasons: ["Expected exactly two rows (Dawn / Dusk)"],
       world: null,
-      violations: { physical: ["Expected exactly two rows"], boxes, readings: readingIssues },
+      violations: {
+        physical: ["Expected exactly two rows"],
+        boxes,
+        readings: readingIssues,
+      },
     };
   }
   const byId = new Map(col.fragments.map((f) => [f.id, f]));
@@ -431,14 +475,18 @@ export function explainPlacement(
   for (let r = 0; r < 2; r++) {
     const tokens = parts[r].split(".").filter(Boolean);
     if (tokens.length !== col.length) {
-      physical.push(`${r === 0 ? "Dawn" : "Dusk"} has ${tokens.length} fragments; expected ${col.length}`);
+      physical.push(
+        `${r === 0 ? "Dawn" : "Dusk"} has ${tokens.length} fragments; expected ${col.length}`,
+      );
       continue;
     }
     for (let c = 0; c < tokens.length; c++) {
       const tok = tokens[c];
       const match = /^([A-Za-z0-9]+)([+-])$/.exec(tok);
       if (!match) {
-        physical.push(`Invalid token '${tok}' at ${r === 0 ? "Dawn" : "Dusk"} col ${c}`);
+        physical.push(
+          `Invalid token '${tok}' at ${r === 0 ? "Dawn" : "Dusk"} col ${c}`,
+        );
         continue;
       }
       const [, id, sign] = match;
@@ -447,24 +495,36 @@ export function explainPlacement(
         physical.push(`Unknown fragment '${id}'`);
         continue;
       }
-      if (used.has(id)) physical.push(`Fragment '${id}' appears more than once`);
+      if (used.has(id))
+        physical.push(`Fragment '${id}' appears more than once`);
       used.add(id);
       const reverse = sign === "-";
-      if (reverse && !frag.turn) physical.push(`Fragment '${id}' cannot be reversed`);
+      if (reverse && !frag.turn)
+        physical.push(`Fragment '${id}' cannot be reversed`);
       if (c === 0 && id !== (r === 0 ? "A" : "B")) {
-        physical.push(`${r === 0 ? "Dawn" : "Dusk"} col 0 must be ${r === 0 ? "A" : "B"}, got ${id}`);
+        physical.push(
+          `${r === 0 ? "Dawn" : "Dusk"} col 0 must be ${r === 0 ? "A" : "B"}, got ${id}`,
+        );
       }
       if (!frag.slots.includes(c)) {
-        physical.push(`Fragment '${id}' cannot occupy column ${c} (allowed: ${frag.slots.join(", ")})`);
+        physical.push(
+          `Fragment '${id}' cannot occupy column ${c} (allowed: ${frag.slots.join(", ")})`,
+        );
       }
       const left = frag.marks[reverse ? 1 : 0];
       const right = frag.marks[reverse ? 0 : 1];
-      if (c === 0 && left !== "^") physical.push(`Exterior left edge of ${id} must be '^', got '${left}'`);
-      if (c === col.length - 1 && right !== "$") physical.push(`Exterior right edge of ${id} must be '$', got '${right}'`);
+      if (c === 0 && left !== "^")
+        physical.push(`Exterior left edge of ${id} must be '^', got '${left}'`);
+      if (c === col.length - 1 && right !== "$")
+        physical.push(
+          `Exterior right edge of ${id} must be '$', got '${right}'`,
+        );
       if (c > 0 && rows[r].length === c) {
         const prev = rows[r][c - 1];
         if (!join(prev.right, left)) {
-          physical.push(`Seam mismatch between ${prev.id} (${prev.right}) and ${id} (${left}) at ${r === 0 ? "Dawn" : "Dusk"} col ${c}`);
+          physical.push(
+            `Seam mismatch between ${prev.id} (${prev.right}) and ${id} (${left}) at ${r === 0 ? "Dawn" : "Dusk"} col ${c}`,
+          );
         }
       }
       rows[r].push({ ...frag, reverse, left, right });
@@ -521,26 +581,38 @@ export function inspect(
 
 export function diffWorlds(a: World | undefined, b: World | undefined) {
   if (!a || !b) return { changedPositions: [], seamDiffs: [] };
-  const changedPositions: { row: number; col: number; from: string; to: string }[] = [];
+  const changedPositions: {
+    row: number;
+    col: number;
+    from: string;
+    to: string;
+  }[] = [];
   for (let r = 0; r < 2; r++) {
     for (let c = 0; c < a.names[r].length; c++) {
       if (a.names[r][c] !== b.names[r][c]) {
-        changedPositions.push({ row: r, col: c, from: a.names[r][c], to: b.names[r][c] });
+        changedPositions.push({
+          row: r,
+          col: c,
+          from: a.names[r][c],
+          to: b.names[r][c],
+        });
       }
     }
   }
-  const seamDiffs = a.seams.map((sa, idx) => {
-    const sb = b.seams[idx];
-    return {
-      row: sa.row,
-      col: sa.col,
-      aSeam: `${sa.from}->${sa.to}`,
-      bSeam: `${sb.from}->${sb.to}`,
-      aLogP: sa.logP,
-      bLogP: sb.logP,
-      diff: sa.logP - sb.logP,
-    };
-  }).sort((x, y) => Math.abs(y.diff) - Math.abs(x.diff));
+  const seamDiffs = a.seams
+    .map((sa, idx) => {
+      const sb = b.seams[idx];
+      return {
+        row: sa.row,
+        col: sa.col,
+        aSeam: `${sa.from}->${sa.to}`,
+        bSeam: `${sb.from}->${sb.to}`,
+        aLogP: sa.logP,
+        bLogP: sb.logP,
+        diff: sa.logP - sb.logP,
+      };
+    })
+    .sort((x, y) => Math.abs(y.diff) - Math.abs(x.diff));
   return { changedPositions, seamDiffs };
 }
 
@@ -596,7 +668,9 @@ export function analyse(
   const sample = pool.slice(0, 12);
   const strongestDenial = pool.find((w) => w.denied) ?? null;
   const strongestAffirmation = pool.find((w) => !w.denied) ?? null;
-  const contrastWorld = pool.find((w) => pool[0] && w.denied !== pool[0].denied);
+  const contrastWorld = pool.find(
+    (w) => pool[0] && w.denied !== pool[0].denied,
+  );
   const comparison =
     strongestDenial && strongestAffirmation
       ? diffWorlds(strongestDenial, strongestAffirmation)
@@ -617,7 +691,8 @@ export function analyse(
     collectionName: col.name,
     modelVersion: m.version,
     confidence: mass
-      ? weights.filter((_, i) => pool[i].denied).reduce((a, b) => a + b, 0) / mass
+      ? weights.filter((_, i) => pool[i].denied).reduce((a, b) => a + b, 0) /
+        mass
       : null,
     candidates: sample.map((w) => ({
       key: w.key,
@@ -632,18 +707,37 @@ export function analyse(
     })),
     contrast: contrastWorld?.key ?? null,
     strongestDenial: strongestDenial
-      ? { key: strongestDenial.key, score: strongestDenial.score, weight: weightByKey.get(strongestDenial.key) ?? 0, lines: strongestDenial.lines }
+      ? {
+          key: strongestDenial.key,
+          score: strongestDenial.score,
+          weight: weightByKey.get(strongestDenial.key) ?? 0,
+          lines: strongestDenial.lines,
+        }
       : null,
     strongestAffirmation: strongestAffirmation
-      ? { key: strongestAffirmation.key, score: strongestAffirmation.score, weight: weightByKey.get(strongestAffirmation.key) ?? 0, lines: strongestAffirmation.lines }
+      ? {
+          key: strongestAffirmation.key,
+          score: strongestAffirmation.score,
+          weight: weightByKey.get(strongestAffirmation.key) ?? 0,
+          lines: strongestAffirmation.lines,
+        }
       : null,
     comparison,
     witnessDiff,
-    museumLabel: museumLabel(verdict, pool.length, negative, positive, readings),
+    museumLabel: museumLabel(
+      verdict,
+      pool.length,
+      negative,
+      positive,
+      readings,
+    ),
   };
 }
 
-export function usedPatchesOf(s: Position, col: Collection = collection): string[] {
+export function usedPatchesOf(
+  s: Position,
+  col: Collection = collection,
+): string[] {
   const patches = new Set<string>();
   for (const r of s.readings) {
     const t = col.tests.find((x) => x.id === r.test);
@@ -688,12 +782,23 @@ function equalExp(a: number, b: number): boolean {
 }
 
 export function compareDecisions(
-  a: { decision: string; worst: number; expected: number; expectedCost: number },
-  b: { decision: string; worst: number; expected: number; expectedCost: number },
+  a: {
+    decision: string;
+    worst: number;
+    expected: number;
+    expectedCost: number;
+  },
+  b: {
+    decision: string;
+    worst: number;
+    expected: number;
+    expectedCost: number;
+  },
 ): number {
   if (a.worst !== b.worst) return a.worst - b.worst;
   if (!equalExp(a.expected, b.expected)) return a.expected - b.expected;
-  if (!equalExp(a.expectedCost, b.expectedCost)) return a.expectedCost - b.expectedCost;
+  if (!equalExp(a.expectedCost, b.expectedCost))
+    return a.expectedCost - b.expectedCost;
   if (a.decision === b.decision) return 0;
   if (a.decision === "STOP") return -1;
   if (b.decision === "STOP") return 1;
@@ -718,7 +823,11 @@ export function recommend(
   const allWorlds = getWorlds(col, m);
   const startIndices: number[] = [];
   allWorlds.forEach((w, i) => {
-    if (s.readings.every((r) => r.answer === "blank" || w.answers[r.test] === r.answer)) {
+    if (
+      s.readings.every(
+        (r) => r.answer === "blank" || w.answers[r.test] === r.answer,
+      )
+    ) {
       startIndices.push(i);
     }
   });
@@ -742,9 +851,7 @@ export function recommend(
   const usedTests = new Set(s.readings.map((r) => r.test));
   const initialTests = col.tests
     .filter(
-      (t) =>
-        !usedTests.has(t.id) &&
-        !t.patches.some((p) => usedPatches.has(p)),
+      (t) => !usedTests.has(t.id) && !t.patches.some((p) => usedPatches.has(p)),
     )
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
@@ -770,7 +877,8 @@ export function recommend(
       branches: [],
     };
 
-    const affordable = c.pairs > 0 ? tests.filter((t) => t.cost <= credits) : [];
+    const affordable =
+      c.pairs > 0 ? tests.filter((t) => t.cost <= credits) : [];
     const choices: PolicyNode[] = [stopNode];
 
     for (const t of affordable) {
@@ -831,9 +939,16 @@ export function recommend(
         });
       }
       const worst = Math.max(...branches.map((b) => b.child!.worst));
-      const expected = branches.reduce((acc, b) => acc + b.probability * b.child!.expected, 0);
+      const expected = branches.reduce(
+        (acc, b) => acc + b.probability * b.child!.expected,
+        0,
+      );
       const expectedCost =
-        t.cost + branches.reduce((acc, b) => acc + b.probability * b.child!.expectedCost, 0);
+        t.cost +
+        branches.reduce(
+          (acc, b) => acc + b.probability * b.child!.expectedCost,
+          0,
+        );
       choices.push({ decision: t.id, worst, expected, expectedCost, branches });
     }
 
@@ -874,12 +989,16 @@ export function recommend(
         )[0]
       : null;
   const greedyChoice = greedyTest
-    ? root.choices.find((ch) => ch.decision === greedyTest.id) ?? null
-    : root.choices.find((ch) => ch.decision === "STOP") ?? null;
+    ? (root.choices.find((ch) => ch.decision === greedyTest.id) ?? null)
+    : (root.choices.find((ch) => ch.decision === "STOP") ?? null);
 
   return {
     suspended: false,
-    verdict: !startCounts.negative ? "Affirmed" : !startCounts.positive ? "Denied" : "Disputed",
+    verdict: !startCounts.negative
+      ? "Affirmed"
+      : !startCounts.positive
+        ? "Denied"
+        : "Disputed",
     pairs: startCounts.pairs,
     blankAvailable: startBlank,
     preferred: prune(root.best, maxExpandDepth),
@@ -962,7 +1081,11 @@ export function explain(
       verdict,
       total: pool.length,
       witness: pool[0].key,
-      minimal: minimal.map((r) => ({ test: r.test, answer: r.answer, revision: r.revision })),
+      minimal: minimal.map((r) => ({
+        test: r.test,
+        answer: r.answer,
+        revision: r.revision,
+      })),
       minimalSize: minimal.length,
       testedSmallerCount: testedSmaller,
       openingVerdict,
@@ -1010,8 +1133,14 @@ export function explain(
       kind: "conflict" as const,
       verdict,
       openingInconsistent: false,
-      minimalConflict: minimalConflict.map((r) => ({ test: r.test, answer: r.answer })),
-      minimalWithdrawal: minimalWithdrawal.map((r) => ({ test: r.test, answer: r.answer })),
+      minimalConflict: minimalConflict.map((r) => ({
+        test: r.test,
+        answer: r.answer,
+      })),
+      minimalWithdrawal: minimalWithdrawal.map((r) => ({
+        test: r.test,
+        answer: r.answer,
+      })),
       testedSmallerConflicts: testedConflicts,
       testedSmallerWithdrawals: testedWithdrawals,
       note: "The minimal conflict (MUS) is the smallest core of readings that cannot jointly hold. The minimal withdrawal (MCS) is the smallest set of readings whose temporary removal restores at least one admissible arrangement. They answer different questions: diagnosis vs minimal repair.",
@@ -1030,11 +1159,26 @@ export function explain(
     positive: c.positive,
     pairs: c.pairs,
     witnesses: {
-      primary: { key: a.key, denied: a.denied, lines: a.lines, names: a.names, rejectedByBox: a.rejectedByBox },
-      opposing: { key: b.key, denied: b.denied, lines: b.lines, names: b.names, rejectedByBox: b.rejectedByBox },
+      primary: {
+        key: a.key,
+        denied: a.denied,
+        lines: a.lines,
+        names: a.names,
+        rejectedByBox: a.rejectedByBox,
+      },
+      opposing: {
+        key: b.key,
+        denied: b.denied,
+        lines: b.lines,
+        names: b.names,
+        rejectedByBox: b.rejectedByBox,
+      },
     },
     changedPositions: diff.changedPositions,
-    constrainingReadings: nonblank.map((r) => ({ test: r.test, answer: r.answer })),
+    constrainingReadings: nonblank.map((r) => ({
+      test: r.test,
+      answer: r.answer,
+    })),
     constrainingCards: col.cards,
     note: "Both readings survive. Use the opposing witnesses to compare changed strip positions and constraining evidence.",
   };
@@ -1059,7 +1203,11 @@ export function buildCertificate(
     collectionHash: hashJson(col),
     modelVersion: m.version,
     budget: s.budget,
-    readings: s.readings.map((r) => ({ test: r.test, answer: r.answer, revision: r.revision })),
+    readings: s.readings.map((r) => ({
+      test: r.test,
+      answer: r.answer,
+      revision: r.revision,
+    })),
     verdict: analysis.verdict,
     counts: {
       total: analysis.total,
@@ -1072,7 +1220,8 @@ export function buildCertificate(
       analysis.verdict === "Disputed"
         ? {
             primary: pool[0].key,
-            opposing: pool.find((w) => w.denied !== pool[0].denied)?.key ?? null,
+            opposing:
+              pool.find((w) => w.denied !== pool[0].denied)?.key ?? null,
           }
         : pool.length > 0
           ? { supporting: pool[0].key }

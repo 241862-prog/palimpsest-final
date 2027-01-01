@@ -3,7 +3,11 @@ const crypto = require("node:crypto");
 
 const raw = fs.readFileSync("data/archive.json", "utf8");
 const rows = JSON.parse(raw);
-const dataHash = crypto.createHash("sha256").update(raw).digest("hex").slice(0, 16);
+const dataHash = crypto
+  .createHash("sha256")
+  .update(raw)
+  .digest("hex")
+  .slice(0, 16);
 
 const fitSet = rows.filter((r) => r.batch >= 1 && r.batch <= 75);
 const devSet = rows.filter((r) => r.batch >= 76 && r.batch <= 90);
@@ -13,7 +17,8 @@ const testSet = rows.filter((r) => r.batch >= 91 && r.batch <= 120);
 const clamp = (p) => Math.min(1 - 1e-9, Math.max(1e-9, p));
 const sigmoid = (z) => 1 / (1 + Math.exp(-Math.max(-50, Math.min(50, z))));
 const mean = (a) => (a.length ? a.reduce((n, v) => n + v, 0) / a.length : null);
-const brier = (data, fn) => mean(data.map((r) => (clamp(fn(r)) - r.joined) ** 2));
+const brier = (data, fn) =>
+  mean(data.map((r) => (clamp(fn(r)) - r.joined) ** 2));
 
 const featLogit = (s) => [1, s.ink / 100, s.fibres / 100, s.gap / 25];
 const featPoly = (s) => {
@@ -96,7 +101,14 @@ if (chosen === "constant") {
     version: "logit-poly-2",
     method: "logit-poly",
     w,
-    features: ["1", "ink/100", "fibres/100", "gap/25", "(ink/100)*(fibres/100)", "(gap/25)^2"],
+    features: [
+      "1",
+      "ink/100",
+      "fibres/100",
+      "gap/25",
+      "(ink/100)*(fibres/100)",
+      "(gap/25)^2",
+    ],
     transformations: [
       "ink clamped [0,100] scaled by 1/100",
       "fibres clamped [0,100] scaled by 1/100",

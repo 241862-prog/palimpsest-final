@@ -29,7 +29,10 @@ function summarize(predict, dataset) {
     n: errs.length,
     brier: mean(errs),
     bands: bins.map((b, i) => ({
-      band: i === 4 ? `[${(i / 5).toFixed(1)}, 1.0]` : `[${(i / 5).toFixed(1)}, ${((i + 1) / 5).toFixed(1)})`,
+      band:
+        i === 4
+          ? `[${(i / 5).toFixed(1)}, 1.0]`
+          : `[${(i / 5).toFixed(1)}, ${((i + 1) / 5).toFixed(1)})`,
       n: b.length,
       predicted: b.length ? mean(b.map((s) => s.p)) : null,
       observed: b.length ? mean(b.map((s) => s.y)) : null,
@@ -47,7 +50,8 @@ function fitLogistic(data, featFn, epochs = 200, lr = 0.05, l2 = 0.0) {
       const x = featFn(s);
       const p = sigmoid(x.reduce((a, b, i) => a + b * w[i], 0));
       const d = s.joined - p;
-      for (let i = 0; i < dim; i++) w[i] += step * (x[i] * d - (i === 0 ? 0 : l2 * w[i]));
+      for (let i = 0; i < dim; i++)
+        w[i] += step * (x[i] * d - (i === 0 ? 0 : l2 * w[i]));
     }
   }
   return w;
@@ -55,13 +59,21 @@ function fitLogistic(data, featFn, epochs = 200, lr = 0.05, l2 = 0.0) {
 
 const featLogit = (s) => [1, s.ink / 100, s.fibres / 100, s.gap / 25];
 const featPoly = (s) => {
-  const ink = s.ink / 100, fibres = s.fibres / 100, gap = s.gap / 25;
+  const ink = s.ink / 100,
+    fibres = s.fibres / 100,
+    gap = s.gap / 25;
   return [1, ink, fibres, gap, ink * fibres, gap * gap];
 };
-const predW = (w, f) => (s) => clamp(sigmoid(f(s).reduce((a, b, i) => a + b * w[i], 0)));
+const predW = (w, f) => (s) =>
+  clamp(sigmoid(f(s).reduce((a, b, i) => a + b * w[i], 0)));
 
 const constVal = mean(train90.map((r) => r.joined));
-const constModel = { version: "constant-90", method: "constant", w: [constVal], constant: constVal };
+const constModel = {
+  version: "constant-90",
+  method: "constant",
+  w: [constVal],
+  constant: constVal,
+};
 
 const wLogitFit = fitLogistic(fitSet, featLogit, 200, 0.05, 0.0);
 const wPolyFit = fitLogistic(fitSet, featPoly, 200, 0.05, 0.0005);
@@ -103,7 +115,9 @@ const report = {
     logit: summarize(predW(wLogit90, featLogit), testSet),
     logitPoly: summarize(predW(wPoly90, featPoly), testSet),
     activeModel: summarize((r) => probability(r, activeModel), testSet),
-    shippedLogit1: shippedModel ? summarize((r) => probability(r, shippedModel), testSet) : null,
+    shippedLogit1: shippedModel
+      ? summarize((r) => probability(r, shippedModel), testSet)
+      : null,
   },
   worstPredictedRows: worst,
   floodModelComparison: {

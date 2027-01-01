@@ -266,7 +266,8 @@ export function view(
   return {
     ...s,
     collectionName: col.name,
-    collectionHash: col === defaultCollection ? defaultCollectionHash : hashJson(col),
+    collectionHash:
+      col === defaultCollection ? defaultCollectionHash : hashJson(col),
     modelVersion: m.version,
     available: remaining(s, col).map((t) => t.id),
     consumedPatches: usedPatchesOf(s, col),

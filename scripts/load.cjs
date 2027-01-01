@@ -74,7 +74,11 @@ async function run() {
       tasks.push({ kind: "read", folio: `load-warm`, role: "historian" });
     } else if (r < 0.9) {
       const idx = Math.floor(rng() * Math.min(20, minDecisions));
-      tasks.push({ kind: "read", folio: `ld-${tag}-${idx}`, role: "historian" });
+      tasks.push({
+        kind: "read",
+        folio: `ld-${tag}-${idx}`,
+        role: "historian",
+      });
     } else {
       tasks.push({
         kind: "conflict",
@@ -151,8 +155,15 @@ async function run() {
   let reconciled = 0;
   let missing = 0;
   for (const item of acceptedKeys.slice(0, 20)) {
-    const ev = await reqWithMeta(`api/folio/${item.folio}/events`, tokens.historian);
-    if (ev.ok && Array.isArray(ev.data) && ev.data.some((e) => e.key === item.key)) {
+    const ev = await reqWithMeta(
+      `api/folio/${item.folio}/events`,
+      tokens.historian,
+    );
+    if (
+      ev.ok &&
+      Array.isArray(ev.data) &&
+      ev.data.some((e) => e.key === item.key)
+    ) {
       reconciled++;
     } else {
       missing++;
@@ -179,7 +190,11 @@ async function run() {
     overallP50ms: pctl(allTimes, 0.5),
     overallP95ms: pctl(allTimes, 0.95),
     requestsByReplica: byNode,
-    journalReconciliationSample: { checked: Math.min(20, acceptedKeys.length), reconciled, missing },
+    journalReconciliationSample: {
+      checked: Math.min(20, acceptedKeys.length),
+      reconciled,
+      missing,
+    },
     acceptedKeyCount: acceptedKeys.length,
   };
   console.log(JSON.stringify(report, null, 2));

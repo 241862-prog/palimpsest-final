@@ -42,12 +42,17 @@ const ash = JSON.parse(fs.readFileSync("data/ash.json", "utf8"));
 const hearing = JSON.parse(fs.readFileSync("data/hearing.json", "utf8"));
 const appeal = JSON.parse(fs.readFileSync("data/appeal.json", "utf8"));
 const archive = JSON.parse(fs.readFileSync("data/archive.json", "utf8"));
-const shippedModel = JSON.parse(fs.readFileSync("data/model.logit-1.json", "utf8"));
+const shippedModel = JSON.parse(
+  fs.readFileSync("data/model.logit-1.json", "utf8"),
+);
 
 // ---------- Domain & defect regression tests ----------
-test("1. join matches identical internal marks", () => assert.ok(join("x", "x")));
-test("2. join rejects mismatched marks", () => assert.equal(join("z", "x"), false));
-test("3. join accepts unknown mark internally", () => assert.ok(join("?", "a")));
+test("1. join matches identical internal marks", () =>
+  assert.ok(join("x", "x")));
+test("2. join rejects mismatched marks", () =>
+  assert.equal(join("z", "x"), false));
+test("3. join accepts unknown mark internally", () =>
+  assert.ok(join("?", "a")));
 test("4. join forbids exterior markers ^ and $ at internal seams", () => {
   assert.equal(join("^", "a"), false);
   assert.equal(join("a", "$"), false);
@@ -57,8 +62,14 @@ test("4. join forbids exterior markers ^ and $ at internal seams", () => {
 
 test("5. holds 'before' requires same row (starter regression)", () => {
   const rows = [
-    [{ id: "A", reverse: false }, { id: "Q", reverse: false }],
-    [{ id: "B", reverse: false }, { id: "W", reverse: false }],
+    [
+      { id: "A", reverse: false },
+      { id: "Q", reverse: false },
+    ],
+    [
+      { id: "B", reverse: false },
+      { id: "W", reverse: false },
+    ],
   ];
   assert.equal(holds(rows, { kind: "before", a: "A", b: "Q" }), true);
   assert.equal(holds(rows, { kind: "before", a: "Q", b: "A" }), false);
@@ -69,8 +80,14 @@ test("5. holds 'before' requires same row (starter regression)", () => {
 
 test("6. holds 'upper', 'same', and 'turned'", () => {
   const rows = [
-    [{ id: "A", reverse: false }, { id: "D", reverse: true }],
-    [{ id: "B", reverse: false }, { id: "E", reverse: false }],
+    [
+      { id: "A", reverse: false },
+      { id: "D", reverse: true },
+    ],
+    [
+      { id: "B", reverse: false },
+      { id: "E", reverse: false },
+    ],
   ];
   assert.equal(holds(rows, { kind: "upper", a: "D", b: "" }), true);
   assert.equal(holds(rows, { kind: "upper", a: "E", b: "" }), false);
@@ -104,7 +121,8 @@ test("9. probability uses gap/25 matching training and clamps to [1e-9, 1-1e-9]"
   const sample = { ink: 45, fibres: 70, gap: 25 };
   const p = probability(sample, shippedModel);
   const w = shippedModel.w;
-  const expected = 1 / (1 + Math.exp(-(w[0] + w[1] * 0.45 + w[2] * 0.7 + w[3] * 1.0)));
+  const expected =
+    1 / (1 + Math.exp(-(w[0] + w[1] * 0.45 + w[2] * 0.7 + w[3] * 1.0)));
   assert.ok(Math.abs(p - expected) < 1e-12);
   assert.equal(clampProb(0), 1e-9);
   assert.equal(clampProb(1), 1 - 1e-9);
@@ -113,7 +131,10 @@ test("9. probability uses gap/25 matching training and clamps to [1e-9, 1-1e-9]"
 test("10. offline model evaluation matches service probability exactly", () => {
   let maxDiff = 0;
   for (const row of archive.slice(0, 100)) {
-    maxDiff = Math.max(maxDiff, Math.abs(probability(row, model) - probability(row)));
+    maxDiff = Math.max(
+      maxDiff,
+      Math.abs(probability(row, model) - probability(row)),
+    );
   }
   assert.equal(maxDiff, 0);
 });
@@ -124,17 +145,22 @@ test("11. validateCollection accepts Flood and Ash and rejects malformed inputs"
   assert.equal(validateCollection({ ...flood, length: 3 }).valid, false);
   assert.equal(validateCollection({ ...flood, budget: 7 }).valid, false);
   assert.equal(
-    validateCollection({ ...flood, cards: new Array(13).fill(flood.cards[0]) }).valid,
+    validateCollection({ ...flood, cards: new Array(13).fill(flood.cards[0]) })
+      .valid,
     false,
   );
   assert.equal(
-    validateCollection({ ...flood, tests: new Array(11).fill(flood.tests[0]) }).valid,
+    validateCollection({ ...flood, tests: new Array(11).fill(flood.tests[0]) })
+      .valid,
     false,
   );
 });
 
 test("12. blank reading still consumes cost and patches (starter regression)", () => {
-  const s = { budget: 3, readings: [{ test: "T4", answer: "blank", revision: 1 }] };
+  const s = {
+    budget: 3,
+    readings: [{ test: "T4", answer: "blank", revision: 1 }],
+  };
   const used = usedPatchesOf(s, flood);
   assert.deepEqual(used, ["N1", "O1"]);
   const avail = remaining(s, flood).map((t) => t.id);
@@ -147,22 +173,38 @@ test("13. recommend matches independent exact minimax solver on Flood", () => {
   const s = opening(flood);
   const plan = recommend(s, flood, model, 2);
   const all = enumerateIndependent(flood);
-  const expected = solvePolicyIndep(all, flood.tests, flood.budget, true, new Map());
+  const expected = solvePolicyIndep(
+    all,
+    flood.tests,
+    flood.budget,
+    true,
+    new Map(),
+  );
   assert.equal(plan.preferred.decision, expected.decision);
   assert.equal(plan.preferred.worst, expected.worst);
   assert.ok(Math.abs(plan.preferred.expected - expected.expected) < 1e-9);
-  assert.ok(Math.abs(plan.preferred.expectedCost - expected.expectedCost) < 1e-9);
+  assert.ok(
+    Math.abs(plan.preferred.expectedCost - expected.expectedCost) < 1e-9,
+  );
 });
 
 test("14. recommend matches independent solver on Ash", () => {
   const s = opening(ash);
   const plan = recommend(s, ash, model, 2);
   const all = enumerateIndependent(ash);
-  const expected = solvePolicyIndep(all, ash.tests, ash.budget, true, new Map());
+  const expected = solvePolicyIndep(
+    all,
+    ash.tests,
+    ash.budget,
+    true,
+    new Map(),
+  );
   assert.equal(plan.preferred.decision, expected.decision);
   assert.equal(plan.preferred.worst, expected.worst);
   assert.ok(Math.abs(plan.preferred.expected - expected.expected) < 1e-9);
-  assert.ok(Math.abs(plan.preferred.expectedCost - expected.expectedCost) < 1e-9);
+  assert.ok(
+    Math.abs(plan.preferred.expectedCost - expected.expectedCost) < 1e-9,
+  );
 });
 
 test("15. recommend matches independent solver across seeded random synthetic folios", () => {
@@ -175,36 +217,131 @@ test("15. recommend matches independent solver across seeded random synthetic fo
       budget: 2 + (trial % 2),
       allowance: 0,
       fragments: [
-        { id: "A", words: "at dawn", slots: [0], marks: "^a", ink: 10, fibres: 10, level: 2, turn: false },
-        { id: "B", words: "at dusk", slots: [0], marks: "^b", ink: 20, fibres: 20, level: 3, turn: false },
-        { id: "Q", words: "queen", slots: [1, 2], marks: "??", ink: 30, fibres: 30, level: 4, turn: trial % 2 === 0 },
-        { id: "W", words: "warden", slots: [1, 2], marks: "??", ink: 40, fibres: 40, level: 5, turn: false },
-        { id: "N", words: "not", slots: [1, 2], marks: "??", ink: 50, fibres: 50, level: 6, turn: false },
-        { id: "I", words: "indeed", slots: [1, 2], marks: "??", ink: 60, fibres: 60, level: 7, turn: false },
-        { id: "G", words: "opened.", slots: [3], marks: "r$", ink: 70, fibres: 70, level: 8, turn: false },
-        { id: "H", words: "opened.", slots: [3], marks: "s$", ink: 80, fibres: 80, level: 9, turn: false },
+        {
+          id: "A",
+          words: "at dawn",
+          slots: [0],
+          marks: "^a",
+          ink: 10,
+          fibres: 10,
+          level: 2,
+          turn: false,
+        },
+        {
+          id: "B",
+          words: "at dusk",
+          slots: [0],
+          marks: "^b",
+          ink: 20,
+          fibres: 20,
+          level: 3,
+          turn: false,
+        },
+        {
+          id: "Q",
+          words: "queen",
+          slots: [1, 2],
+          marks: "??",
+          ink: 30,
+          fibres: 30,
+          level: 4,
+          turn: trial % 2 === 0,
+        },
+        {
+          id: "W",
+          words: "warden",
+          slots: [1, 2],
+          marks: "??",
+          ink: 40,
+          fibres: 40,
+          level: 5,
+          turn: false,
+        },
+        {
+          id: "N",
+          words: "not",
+          slots: [1, 2],
+          marks: "??",
+          ink: 50,
+          fibres: 50,
+          level: 6,
+          turn: false,
+        },
+        {
+          id: "I",
+          words: "indeed",
+          slots: [1, 2],
+          marks: "??",
+          ink: 60,
+          fibres: 60,
+          level: 7,
+          turn: false,
+        },
+        {
+          id: "G",
+          words: "opened.",
+          slots: [3],
+          marks: "r$",
+          ink: 70,
+          fibres: 70,
+          level: 8,
+          turn: false,
+        },
+        {
+          id: "H",
+          words: "opened.",
+          slots: [3],
+          marks: "s$",
+          ink: 80,
+          fibres: 80,
+          level: 9,
+          turn: false,
+        },
       ],
       cards: [],
       tests: [
         { id: "X1", cost: 1, patches: ["p1"], kind: "same", a: "Q", b: "G" },
-        { id: "X2", cost: 1, patches: ["p1", "p2"], kind: "upper", a: "N", b: "" },
+        {
+          id: "X2",
+          cost: 1,
+          patches: ["p1", "p2"],
+          kind: "upper",
+          a: "N",
+          b: "",
+        },
         { id: "X3", cost: 2, patches: ["p2"], kind: "before", a: "Q", b: "N" },
       ],
     };
     const r = rnd();
-    const initReadings = r < 0.3 ? [{ test: "X1", answer: "blank", revision: 1 }] : [];
-    const s = { budget: synth.budget - initReadings.length, readings: initReadings };
+    const initReadings =
+      r < 0.3 ? [{ test: "X1", answer: "blank", revision: 1 }] : [];
+    const s = {
+      budget: synth.budget - initReadings.length,
+      readings: initReadings,
+    };
     const plan = recommend(s, synth, model, 3);
     const all = enumerateIndependent(synth);
     const pool = all.filter((w) =>
-      initReadings.every((rd) => rd.answer === "blank" || w.ans[rd.test] === rd.answer),
+      initReadings.every(
+        (rd) => rd.answer === "blank" || w.ans[rd.test] === rd.answer,
+      ),
     );
     const avail = synth.tests.filter(
       (t) =>
         !initReadings.some((rd) => rd.test === t.id) &&
-        !t.patches.some((p) => initReadings.some((rd) => synth.tests.find((u) => u.id === rd.test).patches.includes(p))),
+        !t.patches.some((p) =>
+          initReadings.some((rd) =>
+            synth.tests.find((u) => u.id === rd.test).patches.includes(p),
+          ),
+        ),
     );
-    const exp = solvePolicyIndep(pool, avail, s.budget, initReadings.length === 0, new Map());
+    const exp = solvePolicyIndep(
+      pool,
+      avail,
+      s.budget,
+      initReadings.length === 0,
+      new Map(),
+    );
     if (pool.length === 0) {
       assert.equal(plan.suspended, true);
     } else {
@@ -244,16 +381,31 @@ test("17. recommend returns STOP with 0 cost when verdict is settled", () => {
 });
 
 test("18. explainPlacement rejects bad keys with readable reasons", () => {
-  const bad = explainPlacement("B+.Q+.D+.I+.O+.H+/A+.W+.E+.N+.P+.G+", [], flood, model);
+  const bad = explainPlacement(
+    "B+.Q+.D+.I+.O+.H+/A+.W+.E+.N+.P+.G+",
+    [],
+    flood,
+    model,
+  );
   assert.equal(bad.admitted, false);
   assert.ok(bad.reasons.length > 0);
-  const ok = explainPlacement("A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+", [], flood, model);
+  const ok = explainPlacement(
+    "A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+",
+    [],
+    flood,
+    model,
+  );
   assert.equal(ok.admitted, true);
 });
 
 test("19. flood analysis is invariant in counts across ranking models", () => {
   const cVal = 0.45;
-  const constModel = { version: "const-test", method: "constant", w: [cVal], constant: cVal };
+  const constModel = {
+    version: "const-test",
+    method: "constant",
+    w: [cVal],
+    constant: cVal,
+  };
   const a1 = analyse([], flood, model);
   const a2 = analyse([], flood, shippedModel);
   const a3 = analyse([], flood, constModel);
@@ -265,7 +417,14 @@ test("19. flood analysis is invariant in counts across ranking models", () => {
 });
 
 test("20. museum label is at most 90 words", () => {
-  const txt = museumLabel("Denied", 8, 8, 0, [{ test: "T4", answer: "yes", revision: 1 }], "hearing-1");
+  const txt = museumLabel(
+    "Denied",
+    8,
+    8,
+    0,
+    [{ test: "T4", answer: "yes", revision: 1 }],
+    "hearing-1",
+  );
   assert.ok(txt.split(/\s+/).length <= 90);
 });
 
@@ -286,7 +445,13 @@ test("22. certificate passes independent verifier on Ash conflict and after appe
       { test: "L3", answer: "no", revision: 1 },
     ],
   };
-  const certConflict = buildCertificate("ash-conflict", 7, conflictState, ash, model);
+  const certConflict = buildCertificate(
+    "ash-conflict",
+    7,
+    conflictState,
+    ash,
+    model,
+  );
   assert.equal(verifyCertificate(certConflict).valid, true);
 
   const appealedState = {
@@ -297,7 +462,13 @@ test("22. certificate passes independent verifier on Ash conflict and after appe
       { test: "L3", answer: "yes", revision: 2 },
     ],
   };
-  const certAppealed = buildCertificate("ash-appeal", 8, appealedState, ash, model);
+  const certAppealed = buildCertificate(
+    "ash-appeal",
+    8,
+    appealedState,
+    ash,
+    model,
+  );
   assert.equal(verifyCertificate(certAppealed).valid, true);
 });
 
@@ -337,8 +508,19 @@ test("24. explain finds minimal conflict (MUS) and withdrawal (MCS) on Ash", () 
 test("25. explain finds empty or minimal support subset on Flood hearing", () => {
   let s = opening(flood);
   for (const cmd of hearing) {
-    const role = cmd.action === "record" || cmd.action === "revise" ? "examiner" : cmd.action === "publish" ? "historian" : "curator";
-    s = decide(s, { ...cmd, key: "k-" + s.version, version: s.version }, role, flood, model);
+    const role =
+      cmd.action === "record" || cmd.action === "revise"
+        ? "examiner"
+        : cmd.action === "publish"
+          ? "historian"
+          : "curator";
+    s = decide(
+      s,
+      { ...cmd, key: "k-" + s.version, version: s.version },
+      role,
+      flood,
+      model,
+    );
   }
   assert.equal(s.phase, "Published");
   const e = explain(s.readings, flood, model);
@@ -348,61 +530,213 @@ test("25. explain finds empty or minimal support subset on Flood hearing", () =>
 
 // ---------- State machine & validation tests ----------
 test("26. decide enforces role restrictions (403)", () => {
-  assert.throws(() => decide(opening(), { key: "k1", version: 0, action: "open" }, "examiner"));
-  assert.throws(() => decide(opening(), { key: "k2", version: 0, action: "publish" }, "curator"));
+  assert.throws(() =>
+    decide(opening(), { key: "k1", version: 0, action: "open" }, "examiner"),
+  );
+  assert.throws(() =>
+    decide(opening(), { key: "k2", version: 0, action: "publish" }, "curator"),
+  );
 });
 
 test("27. decide enforces action-specific payload fields (400)", () => {
-  assert.throws(() => validateActionFields({ key: "k", version: 0, action: "open", test: "T1" }));
-  assert.throws(() => validateActionFields({ key: "k", version: 0, action: "authorise", test: "T1", answer: "yes" }));
-  assert.throws(() => validateActionFields({ key: "k", version: 0, action: "record", test: "T1", answer: "yes", reason: "no" }));
-  assert.throws(() => validateActionFields({ key: "k", version: 0, action: "revise", test: "T1", answer: "blank", reason: "x" }));
-  assert.throws(() => validateActionFields({ key: "k", version: 0, action: "revise", test: "T1", answer: "yes", reason: "   " }));
+  assert.throws(() =>
+    validateActionFields({ key: "k", version: 0, action: "open", test: "T1" }),
+  );
+  assert.throws(() =>
+    validateActionFields({
+      key: "k",
+      version: 0,
+      action: "authorise",
+      test: "T1",
+      answer: "yes",
+    }),
+  );
+  assert.throws(() =>
+    validateActionFields({
+      key: "k",
+      version: 0,
+      action: "record",
+      test: "T1",
+      answer: "yes",
+      reason: "no",
+    }),
+  );
+  assert.throws(() =>
+    validateActionFields({
+      key: "k",
+      version: 0,
+      action: "revise",
+      test: "T1",
+      answer: "blank",
+      reason: "x",
+    }),
+  );
+  assert.throws(() =>
+    validateActionFields({
+      key: "k",
+      version: 0,
+      action: "revise",
+      test: "T1",
+      answer: "yes",
+      reason: "   ",
+    }),
+  );
 });
 
 test("28. decide rejects revising a blank reading or keeping the same answer", () => {
   let s = opening(flood);
-  s = decide(s, { key: "1", version: 0, action: "open" }, "curator", flood, model);
-  s = decide(s, { key: "2", version: 1, action: "authorise", test: "T4" }, "curator", flood, model);
-  s = decide(s, { key: "3", version: 2, action: "record", test: "T4", answer: "blank" }, "examiner", flood, model);
+  s = decide(
+    s,
+    { key: "1", version: 0, action: "open" },
+    "curator",
+    flood,
+    model,
+  );
+  s = decide(
+    s,
+    { key: "2", version: 1, action: "authorise", test: "T4" },
+    "curator",
+    flood,
+    model,
+  );
+  s = decide(
+    s,
+    { key: "3", version: 2, action: "record", test: "T4", answer: "blank" },
+    "examiner",
+    flood,
+    model,
+  );
   assert.throws(() =>
-    decide(s, { key: "4", version: 3, action: "revise", test: "T4", answer: "yes", reason: "try" }, "examiner", flood, model),
+    decide(
+      s,
+      {
+        key: "4",
+        version: 3,
+        action: "revise",
+        test: "T4",
+        answer: "yes",
+        reason: "try",
+      },
+      "examiner",
+      flood,
+      model,
+    ),
   );
   // Same-answer revision rejected
-  s = decide(s, { key: "5", version: 3, action: "authorise", test: "T6" }, "curator", flood, model);
-  s = decide(s, { key: "6", version: 4, action: "record", test: "T6", answer: "yes" }, "examiner", flood, model);
+  s = decide(
+    s,
+    { key: "5", version: 3, action: "authorise", test: "T6" },
+    "curator",
+    flood,
+    model,
+  );
+  s = decide(
+    s,
+    { key: "6", version: 4, action: "record", test: "T6", answer: "yes" },
+    "examiner",
+    flood,
+    model,
+  );
   assert.throws(() =>
-    decide(s, { key: "7", version: 5, action: "revise", test: "T6", answer: "yes", reason: "unchanged" }, "examiner", flood, model),
+    decide(
+      s,
+      {
+        key: "7",
+        version: 5,
+        action: "revise",
+        test: "T6",
+        answer: "yes",
+        reason: "unchanged",
+      },
+      "examiner",
+      flood,
+      model,
+    ),
   );
 });
 
 test("29. decide rejects authorising while in Conflict (Ash appeal rehearsal)", () => {
   let s = opening(ash);
   for (const cmd of appeal.slice(0, 7)) {
-    const role = cmd.action === "record" || cmd.action === "revise" ? "examiner" : "curator";
-    s = decide(s, { ...cmd, key: "a-" + s.version, version: s.version }, role, ash, model);
+    const role =
+      cmd.action === "record" || cmd.action === "revise"
+        ? "examiner"
+        : "curator";
+    s = decide(
+      s,
+      { ...cmd, key: "a-" + s.version, version: s.version },
+      role,
+      ash,
+      model,
+    );
   }
   assert.equal(analyse(s.readings, ash, model).verdict, "Conflict");
   // Cannot authorise a new test in Conflict even if L4 is unused!
   assert.throws(() =>
-    decide(s, { key: "bad", version: s.version, action: "authorise", test: "L4" }, "curator", ash, model),
+    decide(
+      s,
+      { key: "bad", version: s.version, action: "authorise", test: "L4" },
+      "curator",
+      ash,
+      model,
+    ),
   );
   // Can revise L3 to opposite answer with reason
-  s = decide(s, { ...appeal[7], key: "fix", version: s.version }, "examiner", ash, model);
+  s = decide(
+    s,
+    { ...appeal[7], key: "fix", version: s.version },
+    "examiner",
+    ash,
+    model,
+  );
   assert.equal(s.readings.find((r) => r.test === "L3").revision, 2);
   assert.ok(s.readings.find((r) => r.test === "L3").history.length === 2);
   // Submit & publish
-  s = decide(s, { key: "sub", version: s.version, action: "submit" }, "curator", ash, model);
-  s = decide(s, { key: "pub", version: s.version, action: "publish" }, "historian", ash, model);
+  s = decide(
+    s,
+    { key: "sub", version: s.version, action: "submit" },
+    "curator",
+    ash,
+    model,
+  );
+  s = decide(
+    s,
+    { key: "pub", version: s.version, action: "publish" },
+    "historian",
+    ash,
+    model,
+  );
   assert.equal(s.phase, "Published");
-  assert.throws(() => decide(s, { key: "x", version: s.version, action: "submit" }, "curator", ash, model));
+  assert.throws(() =>
+    decide(
+      s,
+      { key: "x", version: s.version, action: "submit" },
+      "curator",
+      ash,
+      model,
+    ),
+  );
 });
 
 test("30. sameCommand checks full canonical command payload", () => {
   assert.equal(
     sameCommand(
-      { key: "k", version: 1, action: "revise", test: "L3", answer: "yes", reason: " A " },
-      { key: "k", version: 1, action: "revise", test: "L3", answer: "yes", reason: "A" },
+      {
+        key: "k",
+        version: 1,
+        action: "revise",
+        test: "L3",
+        answer: "yes",
+        reason: " A ",
+      },
+      {
+        key: "k",
+        version: 1,
+        action: "revise",
+        test: "L3",
+        answer: "yes",
+        reason: "A",
+      },
     ),
     true,
   );
@@ -429,7 +763,12 @@ test("32. HTTP API enforces auth, DTOs, historical ?at=, idempotent replay, key 
   const tmpDb = path.join(os.tmpdir(), `palimpsest-test-${Date.now()}.sqlite`);
   const port = 3456;
   const proc = spawn(process.execPath, ["dist/main.js"], {
-    env: { ...process.env, PORT: String(port), DB_FILE: tmpDb, COLLECTION: "flood" },
+    env: {
+      ...process.env,
+      PORT: String(port),
+      DB_FILE: tmpDb,
+      COLLECTION: "flood",
+    },
     stdio: "ignore",
   });
   const base = `http://127.0.0.1:${port}`;
@@ -482,7 +821,10 @@ test("32. HTTP API enforces auth, DTOs, historical ?at=, idempotent replay, key 
     // 403 forbidden role
     const forbid = await fetch(`${base}/api/folio/test-api`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${examiner}` },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${examiner}`,
+      },
       body: JSON.stringify({ key: "bad-role", version: 0, action: "open" }),
     });
     assert.equal(forbid.status, 403);
@@ -490,7 +832,10 @@ test("32. HTTP API enforces auth, DTOs, historical ?at=, idempotent replay, key 
     // Accept open (v0 -> v1)
     const openRes = await fetch(`${base}/api/folio/test-api`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${curator}` },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${curator}`,
+      },
       body: JSON.stringify({ key: "k-open", version: 0, action: "open" }),
     });
     assert.equal(openRes.status, 201);
@@ -501,8 +846,16 @@ test("32. HTTP API enforces auth, DTOs, historical ?at=, idempotent replay, key 
     // Advance to v2 so we can test replay returning ORIGINAL v1 response!
     const authRes = await fetch(`${base}/api/folio/test-api`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${curator}` },
-      body: JSON.stringify({ key: "k-auth", version: 1, action: "authorise", test: "T4" }),
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${curator}`,
+      },
+      body: JSON.stringify({
+        key: "k-auth",
+        version: 1,
+        action: "authorise",
+        test: "T4",
+      }),
     });
     assert.equal(authRes.status, 201);
     assert.equal((await authRes.json()).version, 2);
@@ -510,7 +863,10 @@ test("32. HTTP API enforces auth, DTOs, historical ?at=, idempotent replay, key 
     // Idempotent replay of k-open MUST return ORIGINAL v1 response (NOT v2!)
     const replayRes = await fetch(`${base}/api/folio/test-api`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${curator}` },
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${curator}`,
+      },
       body: JSON.stringify({ key: "k-open", version: 0, action: "open" }),
     });
     assert.equal(replayRes.status, 201);
@@ -521,14 +877,30 @@ test("32. HTTP API enforces auth, DTOs, historical ?at=, idempotent replay, key 
     // Reused key with different payload -> 409
     const reuseRes = await fetch(`${base}/api/folio/test-api`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${curator}` },
-      body: JSON.stringify({ key: "k-auth", version: 1, action: "authorise", test: "T5" }),
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${curator}`,
+      },
+      body: JSON.stringify({
+        key: "k-auth",
+        version: 1,
+        action: "authorise",
+        test: "T5",
+      }),
     });
     assert.equal(reuseRes.status, 409);
 
     // Historical ?at=0 returns v0, live still returns v2
-    const v0 = await (await fetch(`${base}/api/folio/test-api?at=0`, { headers: { Authorization: `Bearer ${curator}` } })).json();
-    const live = await (await fetch(`${base}/api/folio/test-api`, { headers: { Authorization: `Bearer ${curator}` } })).json();
+    const v0 = await (
+      await fetch(`${base}/api/folio/test-api?at=0`, {
+        headers: { Authorization: `Bearer ${curator}` },
+      })
+    ).json();
+    const live = await (
+      await fetch(`${base}/api/folio/test-api`, {
+        headers: { Authorization: `Bearer ${curator}` },
+      })
+    ).json();
     assert.equal(v0.version, 0);
     assert.equal(live.version, 2);
 
@@ -536,12 +908,18 @@ test("32. HTTP API enforces auth, DTOs, historical ?at=, idempotent replay, key 
     const [c1, c2] = await Promise.all([
       fetch(`${base}/api/folio/race-1`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${curator}` },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${curator}`,
+        },
         body: JSON.stringify({ key: "r-a", version: 0, action: "open" }),
       }),
       fetch(`${base}/api/folio/race-1`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${curator}` },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${curator}`,
+        },
         body: JSON.stringify({ key: "r-b", version: 0, action: "open" }),
       }),
     ]);
@@ -549,11 +927,17 @@ test("32. HTTP API enforces auth, DTOs, historical ?at=, idempotent replay, key 
     assert.deepEqual(statuses, [201, 409]);
 
     // Certificate endpoint verified independently
-    const cert = await (await fetch(`${base}/api/folio/test-api/certificate?at=0`, { headers: { Authorization: `Bearer ${curator}` } })).json();
+    const cert = await (
+      await fetch(`${base}/api/folio/test-api/certificate?at=0`, {
+        headers: { Authorization: `Bearer ${curator}` },
+      })
+    ).json();
     assert.equal(verifyCertificate(cert).valid, true);
   } finally {
     proc.kill();
     await new Promise((res) => setTimeout(res, 200));
-    try { fs.unlinkSync(tmpDb); } catch {}
+    try {
+      fs.unlinkSync(tmpDb);
+    } catch {}
   }
 });

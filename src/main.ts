@@ -73,19 +73,28 @@ collectDefaultMetrics();
 function parseAt(at?: string): number | undefined {
   if (at === undefined) return undefined;
   if (!/^\d+$/.test(at)) {
-    throw new BadRequestException("Query parameter 'at' must be a non-negative integer");
+    throw new BadRequestException(
+      "Query parameter 'at' must be a non-negative integer",
+    );
   }
   const n = Number(at);
   if (!Number.isSafeInteger(n) || n < 0) {
-    throw new BadRequestException("Query parameter 'at' must be a valid integer");
+    throw new BadRequestException(
+      "Query parameter 'at' must be a valid integer",
+    );
   }
   return n;
 }
 
-function parseOptionalInt(val: string | undefined, name: string): number | undefined {
+function parseOptionalInt(
+  val: string | undefined,
+  name: string,
+): number | undefined {
   if (val === undefined) return undefined;
   if (!/^\d+$/.test(val)) {
-    throw new BadRequestException(`Query parameter '${name}' must be a non-negative integer`);
+    throw new BadRequestException(
+      `Query parameter '${name}' must be a non-negative integer`,
+    );
   }
   return Number(val);
 }
@@ -96,7 +105,8 @@ class ArchiveExceptionFilter implements ExceptionFilter {
     const ctx = host.switchToHttp();
     const res = ctx.getResponse<Response>();
     const req = ctx.getRequest<Request & { requestId?: string }>();
-    const requestId = req.requestId || String(res.getHeader("X-Request-Id") || randomUUID());
+    const requestId =
+      req.requestId || String(res.getHeader("X-Request-Id") || randomUUID());
     let statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
     let error = "Internal Server Error";
     let message: string | string[] = "Unexpected error";
@@ -152,7 +162,12 @@ class Public {
   async health() {
     try {
       await db.query("SELECT 1");
-      return { ok: true, node: hostname(), modelVersion: model.version, collectionHash };
+      return {
+        ok: true,
+        node: hostname(),
+        modelVersion: model.version,
+        collectionHash,
+      };
     } catch {
       throw new ServiceUnavailableException("Database unavailable");
     }
@@ -226,7 +241,9 @@ class ConsoleApi {
           .filter(Boolean)
       : [];
     const allow = parseOptionalInt(allowance, "allowance");
-    const filtered = s.readings.filter((r: Reading) => !omitted.includes(r.test));
+    const filtered = s.readings.filter(
+      (r: Reading) => !omitted.includes(r.test),
+    );
     return {
       folioId: id,
       version: s.version,
@@ -276,7 +293,8 @@ class ConsoleApi {
       allow,
     );
     const world = detail.admitted
-      ? (inspect(detail.key, s.readings, collection, model, allow) ?? detail.world)
+      ? (inspect(detail.key, s.readings, collection, model, allow) ??
+        detail.world)
       : detail.world;
     return {
       ...(world ?? {}),

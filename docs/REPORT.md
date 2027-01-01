@@ -71,7 +71,14 @@ Shipped model preserved at `data/model.logit-1.json`. New split: batches **1–7
   - `[0.8, 1.0]`: n=76, pred `0.8897`, obs `0.8684`
 - **Constant model invariance (Flood opening):** Under `logit-poly-2`, `logit-1`, and `constant-90`, verdict (`Disputed`), physical count (`32`), distinct transcriptions (`4`), denials (`16`), and affirmations (`16`) are all **invariant**. Only the denial weight changes (`0.4974`, `0.4983`, `0.5000`).
 - **Strongest denial vs affirmation seam difference:** `D->N` vs `D->I` at Dawn col 3 (`Δ log(p) = -0.1459`).
+- **Why correlated seams limit combined weight:** Adding seam log-probabilities assumes conditional independence between seams. In reality, adjacent seams share the same physical fragment readings (`ink`, `fibres`, `level`), and moving one strip changes two neighbouring seams at once (e.g. `O->H` and `P->G` mirror each other with `+0.0542` and `-0.0542`). Consequently, relative weights are useful for *ranking*, never as proof or a threshold for historical fact.
 - **Worst predicted test row:** batch 97 (`ink=17, fibres=47, gap=25, joined=1, p=0.0545, sqErr=0.8939`).
+
+### Blank-Reading Counterfactual & Resumable State
+- **Effect of a blank reading (Flood opening, `T6`):**
+  - If `T6` returns **yes** or **no**, the blank allowance remains available (`0.80` probability mass split proportionally across non-empty branches).
+  - If `T6` returns **blank** (`0.20` probability), no physical arrangement is ruled out (`32` remain, `256` pairs), `T6`'s cost (`1` credit) and patch (`W1`) are **still consumed**, and the blank allowance is **permanently exhausted** (`blankAvailable = false`). Remaining budget drops from `4` to `3`.
+- **Resumable vs regenerable state:** To resume safely after a process restart, only the `folio` table and append-only `decision` journal (plus opening collection JSON and active model JSON) are required. Redis cache entries, `analyse()` rankings, `recommend()` policy trees, proofs/certificates, and Prometheus metrics are all **derived values** that can be regenerated deterministically from the journal.
 
 ### Exact Policy & Independent Verification (`evidence/`)
 - **Flood opening (`evidence/certificate-flood.json`):** `Disputed` (32 physical, 4 transcriptions, 16 denied, 16 affirmed, 256 pairs). Exact minimax prefers **`T6`** (worst `6`, expected `0.384`, expected cost `3.470`, `1,173` states in `12.96 ms`). Cheapest-legal baseline chooses **`T3`**.
@@ -80,7 +87,18 @@ Shipped model preserved at `data/model.logit-1.json`. New split: batches **1–7
 - **Flood hearing (`hearing-final`):** `Published` in 7 commands → `Affirmed` (4 physical, 1 transcription, 0 denied, 4 affirmed, 0 pairs, preferred `STOP`), independently verified `true`.
 - **Ash appeal (`appeal-final`):** `Published` in 10 commands (including `L3` conflict → revision `no` → `yes`) → `Affirmed` (1 physical, 1 transcription, 0 denied, 1 affirmed, 0 pairs, preferred `STOP`), independently verified `true`.
 
-### Workload Benchmark (`evidence/load-single.json`)
+### Multi-Replica Docker Compose Deployment (`evidence/compose-verification.json`, `docs/INCIDENT.md`)
+- **Image digest:** `palimpsest:local` (`sha256:bb66af86840dd060a923b1382e258ad56105a5829decd39ff98b4496cb11b115`). All 7 services running healthy (`db`, `cache`, `east`, `west`, `edge`, `prometheus`, `grafana`).
+- **Real bug caught & fixed during deployment:** Concurrent startup of `east` and `west` triggered PostgreSQL `23505` inside TypeORM's `runMigrations()`. Fixed by guarding migrations with `pg_advisory_lock(73012026)`.
+- **Replica balance:** `20 / 20` on 40 health checks; **`499 / 501`** on 1,000-op load test.
+- **Redis cache & history:** Separate keys (`folio:<id>:live`, `folio:<id>:v:0`) confirmed via `redis-cli KEYS`; cold/warm/commit/historical reads accurate across both replicas; **Redis-down fallback** succeeded (read `200`, write `201`).
+- **PostgreSQL integrity:** Append-only trigger blocked both `UPDATE` and `DELETE`; two-connection lock demo hit `lock_timeout`; `EXPLAIN ANALYZE` on 4,000 rows used `Bitmap Index Scan on idx_decision_folio_version` (`0.862 ms`); `pg_dump` (`491,010` bytes) restored cleanly to `evidence_restore` with `replay.cjs` `ok: true`.
+- **Load test comparison (`100` warmup, `1,000` ops, `20` clients, seed `20270101`):**
+  - **Healthy (2 replicas):** **`568.39 ops/sec`**, `readP95 = 52.69 ms`, `writeP95 = 166.79 ms`, `0` unexpected failures, `87` deliberate `409`s, `20/20` journal reconciled.
+  - **Lost replica (`west` stopped):** **`320.45 ops/sec`**, `1000` routed to `east`, `readP95 = 18.01 ms`, `0` unexpected failures, `20/20` journal reconciled.
+  - **Alert & recovery:** `PalimpsestReplicaDown` triggered on `west:3000` (`state: "pending"`); both Prometheus targets returned to `health: "up"` after restarting `west`.
+
+### Single-Process Workload Benchmark (`evidence/load-single.json`)
 Single-process SQLite profile (`100` warm-up reads, `1,000` operations, `20` clients, seed `20270101`):
 - Throughput: **`341.57 ops/sec`** (`2.928 s`)
 - Reads OK: **`793`**, Decisions OK: **`120`**, Deliberate conflicts (`409`): **`87`**, Unexpected failures: **`0`**
@@ -97,13 +115,13 @@ Single-process SQLite profile (`100` warm-up reads, `1,000` operations, `20` cli
 | Inspection planning | 20 | Done (`src/evidence.ts` exact minimax, `scripts/verify.cjs`, greedy comparison, `1,173` states) |
 | Seam modelling | 12 | Done (`scripts/train.cjs`, `scripts/evaluate.cjs`, `data/model.json`, `data/model.logit-1.json`) |
 | Reconstruction & proof | 14 | Done (distinct boxes, transcriptions, `before` fix, MUS/MCS, certificate & verifier, museum label) |
-| API, security & data integrity | 20 | Done (DTOs, action validation, 400/401/403/409/503, idempotent original replay, cache keys, PG migration & trigger) |
-| Distributed service operation | 14 | Config fixed (`ops/prometheus.yml`, `ops/board.json`, `ops/alerts.yml`); full Compose multi-replica run **NOT RUN** (see `docs/OPERATIONS.md`) |
-| Testing & release engineering | 14 | `32/32` tests pass (`tests/archive.test.cjs`), build passes, Postman updated; Playwright E2E **NOT RUN** |
-| Individual engineering practice | 6 | Done (`baseline` git tag, `DECISIONS.md`, `AI_USAGE.md`, `VIVA.md`) |
+| API, security & data integrity | 20 | Done (DTOs, action validation, 400/401/403/409/503, original replay, PG migration, trigger, lock demo, `EXPLAIN ANALYZE`, backup/restore) |
+| Distributed service operation | 14 | Done (live 2-replica Compose, `499/501` split, Redis keys + fallback, `568.39 ops/sec`, `PalimpsestReplicaDown` alert, lost-replica recovery) |
+| Testing & release engineering | 14 | `32/32` tests pass (local + Docker), `npm run check` clean, `npm audit` saved (`0` high/critical), CI workflow upgraded (`release.yml`); push to GitHub pending user credentials |
+| Individual engineering practice | 6 | Done (`baseline` git tag, `DECISIONS.md`, `BOARD.md`, `RELEASE_RECORD.md`, `AI_USAGE.md`, `VIVA.md`) |
 | Individual practical defence | 20 | Prepared (`docs/VIVA.md`) |
 
-## 4. What Is NOT Run / Not Included
-- **Multi-replica Docker Compose run (PostgreSQL + Redis + NGINX + Prometheus + Grafana):** Docker daemon is available, configs are fixed and ready, but the full stack pull/startup, alert trigger, `EXPLAIN ANALYZE`, and lost-replica run were **NOT RUN** in this time box. Commands are listed in `docs/OPERATIONS.md`.
+## 4. Remaining External / Manual Items
+- **Push to your private GitHub repo** (requires your credentials — exact commands in `docs/RELEASE_RECORD.md`) and trigger GitHub Actions + create GitHub Projects board from `docs/BOARD.md`.
 - **Playwright browser E2E tests:** **NOT RUN** (not installed in `package.json`).
-- **PDF export of this report:** Please print/export `docs/REPORT.md` to PDF if required by submission.
+- **Independent user observation session** & **interactive drag/swap strip builder** (optional UI polish).
