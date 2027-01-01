@@ -36,7 +36,10 @@ export class Decision {
   @Column() key!: string;
   @Column("simple-json") command!: Command;
   @Column("simple-json") snapshot!: State;
-  @Column("simple-json", { nullable: true }) response?: Record<string, unknown> | null;
+  @Column("simple-json", { nullable: true }) response?: Record<
+    string,
+    unknown
+  > | null;
   @Column({ nullable: true }) modelVersion?: string;
   @Column({ nullable: true }) collectionName?: string;
   @Column({ nullable: true }) collectionHash?: string;
@@ -158,7 +161,15 @@ export function isDbUnavailable(err: unknown): boolean {
   const msg = String((err as { message?: string }).message || "");
   const code = String((err as { code?: string }).code || "");
   return (
-    ["ECONNREFUSED", "ETIMEDOUT", "57P01", "57P02", "57P03", "08006", "08001"].includes(code) ||
+    [
+      "ECONNREFUSED",
+      "ETIMEDOUT",
+      "57P01",
+      "57P02",
+      "57P03",
+      "08006",
+      "08001",
+    ].includes(code) ||
     /connection|terminated|ECONNREFUSED|not initialized|timeout/i.test(msg)
   );
 }
@@ -174,7 +185,18 @@ export function histCacheKey(id: string, cut: number): string {
 export async function init() {
   await db.initialize();
   if (url) {
-    await db.runMigrations();
+    // Serialize concurrent replica startup migrations with a session advisory lock
+    const runner = db.createQueryRunner();
+    await runner.connect();
+    try {
+      await runner.query("SELECT pg_advisory_lock(73012026)");
+      await db.runMigrations();
+    } finally {
+      await runner
+        .query("SELECT pg_advisory_unlock(73012026)")
+        .catch(() => null);
+      await runner.release();
+    }
   }
   if (cache) {
     void cache.connect().catch(() => {
@@ -243,7 +265,9 @@ export class Ledger {
         .find({ where: { folio: id }, order: { version: "ASC" } });
     } catch (err) {
       if (isDbUnavailable(err)) {
-        throw new ServiceUnavailableException("Authoritative database unavailable");
+        throw new ServiceUnavailableException(
+          "Authoritative database unavailable",
+        );
       }
       throw err;
     }
@@ -253,7 +277,9 @@ export class Ledger {
     try {
       if (cut !== undefined) {
         if (!Number.isInteger(cut) || cut < 0) {
-          throw new BadRequestException("Version must be a non-negative integer");
+          throw new BadRequestException(
+            "Version must be a non-negative integer",
+          );
         }
         // Validate against authoritative latest version BEFORE checking cache
         const liveRow = await db.getRepository(Folio).findOneBy({ id });
@@ -286,7 +312,10 @@ export class Ledger {
       const lk = liveCacheKey(id);
       const cachedLive = await this.safeCacheGet(lk);
       if (cachedLive) {
-        const parsed = JSON.parse(cachedLive) as { version: number; data: unknown };
+        const parsed = JSON.parse(cachedLive) as {
+          version: number;
+          data: unknown;
+        };
         cacheReads.inc({ result: "hit" });
         return parsed.data;
       }
@@ -298,7 +327,9 @@ export class Ledger {
       return data;
     } catch (err) {
       if (isDbUnavailable(err)) {
-        throw new ServiceUnavailableException("Authoritative database unavailable");
+        throw new ServiceUnavailableException(
+          "Authoritative database unavailable",
+        );
       }
       throw err;
     }
@@ -370,7 +401,9 @@ export class Ledger {
       return data;
     } catch (err) {
       if (isDbUnavailable(err)) {
-        throw new ServiceUnavailableException("Authoritative database unavailable");
+        throw new ServiceUnavailableException(
+          "Authoritative database unavailable",
+        );
       }
       throw err;
     }

@@ -26,7 +26,8 @@ function evalRule(rows, rule) {
 }
 
 function edgeMatches(left, right) {
-  if (left === "^" || left === "$" || right === "^" || right === "$") return false;
+  if (left === "^" || left === "$" || right === "^" || right === "$")
+    return false;
   return left === "?" || right === "?" || left === right;
 }
 
@@ -48,7 +49,9 @@ function enumerateIndependent(col) {
       const denied = evalRule(rows, { kind: "same", a: "Q", b: "N" });
       const ans = {};
       for (const t of col.tests) ans[t.id] = evalRule(rows, t) ? "yes" : "no";
-      const lines = rows.map((row) => row.map((t) => t.words).join(" ")).join(" / ");
+      const lines = rows
+        .map((row) => row.map((t) => t.words).join(" "))
+        .join(" / ");
       worlds.push({ key, denied, ans, lines });
       return;
     }
@@ -106,16 +109,27 @@ function solvePolicyIndep(worlds, tests, budget, blankAvail, memo) {
   const pos = worlds.length - neg;
   const pairs = neg * pos;
   const mkey =
-    worlds.map((w) => w.key).sort().join("|") +
+    worlds
+      .map((w) => w.key)
+      .sort()
+      .join("|") +
     "#" +
     budget +
     "#" +
     (blankAvail ? 1 : 0) +
     "#" +
-    tests.map((t) => t.id).sort().join(",");
+    tests
+      .map((t) => t.id)
+      .sort()
+      .join(",");
   if (memo.has(mkey)) return memo.get(mkey);
 
-  let best = { decision: "STOP", worst: pairs, expected: pairs, expectedCost: 0 };
+  let best = {
+    decision: "STOP",
+    worst: pairs,
+    expected: pairs,
+    expectedCost: 0,
+  };
   if (pairs > 0) {
     for (const t of tests) {
       if (t.cost > budget) continue;
@@ -148,12 +162,16 @@ function solvePolicyIndep(worlds, tests, budget, blankAvail, memo) {
         decision: t.id,
         worst: Math.max(...children.map((c) => c.res.worst)),
         expected: children.reduce((a, c) => a + c.prob * c.res.expected, 0),
-        expectedCost: t.cost + children.reduce((a, c) => a + c.prob * c.res.expectedCost, 0),
+        expectedCost:
+          t.cost +
+          children.reduce((a, c) => a + c.prob * c.res.expectedCost, 0),
       };
       const cmp = (() => {
         if (cand.worst !== best.worst) return cand.worst - best.worst;
-        if (Math.abs(cand.expected - best.expected) > 1e-9) return cand.expected - best.expected;
-        if (Math.abs(cand.expectedCost - best.expectedCost) > 1e-9) return cand.expectedCost - best.expectedCost;
+        if (Math.abs(cand.expected - best.expected) > 1e-9)
+          return cand.expected - best.expected;
+        if (Math.abs(cand.expectedCost - best.expectedCost) > 1e-9)
+          return cand.expectedCost - best.expectedCost;
         if (cand.decision === "STOP") return -1;
         if (best.decision === "STOP") return 1;
         return cand.decision < best.decision ? -1 : 1;
@@ -188,7 +206,13 @@ function verifyCertificate(cert) {
   let optimal = true;
 
   if (!cert || cert.schema !== "palimpsest-certificate-1") {
-    return { valid: false, legal: false, optimal: false, firstError: "Invalid or missing certificate schema", errors: ["Invalid schema"] };
+    return {
+      valid: false,
+      legal: false,
+      optimal: false,
+      firstError: "Invalid or missing certificate schema",
+      errors: ["Invalid schema"],
+    };
   }
   const all = enumerateIndependent(cert.collection);
   const pool = filterWorlds(all, cert.readings || []);
@@ -199,7 +223,9 @@ function verifyCertificate(cert) {
 
   if (cert.verdict !== actualVerdict) {
     legal = false;
-    errors.push(`Verdict mismatch: claimed '${cert.verdict}', independently computed '${actualVerdict}'`);
+    errors.push(
+      `Verdict mismatch: claimed '${cert.verdict}', independently computed '${actualVerdict}'`,
+    );
   }
   if (
     cert.counts.total !== pool.length ||
@@ -242,17 +268,24 @@ function verifyCertificate(cert) {
     const subPool = filterWorlds(all, claimed);
     if (verdictOf(subPool) !== actualVerdict) {
       legal = false;
-      errors.push(`Claimed minimal support set does not force '${actualVerdict}'`);
+      errors.push(
+        `Claimed minimal support set does not force '${actualVerdict}'`,
+      );
     }
     const smaller = subsetsBySize(nonblank, Math.max(0, claimed.length - 1));
     for (const s of smaller) {
       if (verdictOf(filterWorlds(all, s)) === actualVerdict) {
         optimal = false;
-        errors.push(`Claimed minimal support size ${claimed.length} is NOT optimal: subset [${s.map((x) => x.test).join(",")}] of size ${s.length} already forces '${actualVerdict}'`);
+        errors.push(
+          `Claimed minimal support size ${claimed.length} is NOT optimal: subset [${s.map((x) => x.test).join(",")}] of size ${s.length} already forces '${actualVerdict}'`,
+        );
         break;
       }
     }
-  } else if (cert.explanation?.kind === "conflict" && !cert.explanation.openingInconsistent) {
+  } else if (
+    cert.explanation?.kind === "conflict" &&
+    !cert.explanation.openingInconsistent
+  ) {
     const mus = cert.explanation.minimalConflict || [];
     if (filterWorlds(all, mus).length !== 0) {
       legal = false;
@@ -267,7 +300,12 @@ function verifyCertificate(cert) {
     }
     const mcs = cert.explanation.minimalWithdrawal || [];
     const drop = new Set(mcs.map((r) => r.test));
-    if (filterWorlds(all, nonblank.filter((r) => !drop.has(r.test))).length === 0) {
+    if (
+      filterWorlds(
+        all,
+        nonblank.filter((r) => !drop.has(r.test)),
+      ).length === 0
+    ) {
       legal = false;
       errors.push("Claimed MCS does not restore consistency");
     }
@@ -286,8 +324,17 @@ function verifyCertificate(cert) {
     );
     const blankAvail = !(cert.readings || []).some((r) => r.answer === "blank");
     const memo = new Map();
-    const expected = solvePolicyIndep(pool, avail, cert.budget, blankAvail, memo);
-    if (!cert.policy.preferred || !checkDecEq(cert.policy.preferred, expected)) {
+    const expected = solvePolicyIndep(
+      pool,
+      avail,
+      cert.budget,
+      blankAvail,
+      memo,
+    );
+    if (
+      !cert.policy.preferred ||
+      !checkDecEq(cert.policy.preferred, expected)
+    ) {
       optimal = false;
       errors.push(
         `Policy mismatch: claimed ${JSON.stringify({ decision: cert.policy.preferred?.decision, worst: cert.policy.preferred?.worst, expected: cert.policy.preferred?.expected, expectedCost: cert.policy.preferred?.expectedCost })}, expected ${JSON.stringify(expected)}`,

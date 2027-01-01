@@ -25,7 +25,9 @@ if (inputPath) {
   }
 }
 
-const folioId = inputPath ? path.basename(inputPath, ".json") : path.basename(colPath, ".json");
+const folioId = inputPath
+  ? path.basename(inputPath, ".json")
+  : path.basename(colPath, ".json");
 const cert = buildCertificate(folioId, state.version, state, col);
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
 fs.writeFileSync(outPath, JSON.stringify(cert, null, 2) + "\n");

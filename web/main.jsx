@@ -14,7 +14,11 @@ import {
   useSearchParams,
 } from "react-router-dom";
 import { Provider, useSelector, useDispatch } from "react-redux";
-import { configureStore, createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import {
+  configureStore,
+  createSlice,
+  createAsyncThunk,
+} from "@reduxjs/toolkit";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./style.css";
 
@@ -119,7 +123,9 @@ function useFolio(id, atParam, onAuthExpired) {
           return;
         }
         setConn(e.status === 0 ? "offline" : "error");
-        setError(e.message + (e.requestId ? ` (ref: ${e.requestId.slice(0, 8)})` : ""));
+        setError(
+          e.message + (e.requestId ? ` (ref: ${e.requestId.slice(0, 8)})` : ""),
+        );
       });
 
   useEffect(() => {
@@ -195,11 +201,15 @@ function Finding({ f, isPreview }) {
   return (
     <section
       className="metrics"
-      aria-label={isPreview ? "Preview finding summary" : "Archive finding summary"}
+      aria-label={
+        isPreview ? "Preview finding summary" : "Archive finding summary"
+      }
     >
       <div>
         <small>
-          {isPreview && <span className="badge-tag badge-preview">Preview</span>}
+          {isPreview && (
+            <span className="badge-tag badge-preview">Preview</span>
+          )}
           Finding
         </small>
         <strong>{f.verdict}</strong>
@@ -228,7 +238,10 @@ function StripWitness({ code, compareKey, atParam, label }) {
   const { path, c, run, dispatch } = useContext(FolioCtx);
   const [item, setItem] = useState(null);
   const [compareItem, setCompareItem] = useState(null);
-  const query = atParam !== null && atParam !== "" ? `?at=${encodeURIComponent(atParam)}` : "";
+  const query =
+    atParam !== null && atParam !== ""
+      ? `?at=${encodeURIComponent(atParam)}`
+      : "";
 
   useEffect(() => {
     if (!code) {
@@ -271,9 +284,7 @@ function StripWitness({ code, compareKey, atParam, label }) {
         {item.admitted === false && (
           <span className="badge-tag badge-preview">Rejected placement</span>
         )}
-        {item.weight !== undefined && (
-          <small>weight {pct(item.weight)}</small>
-        )}
+        {item.weight !== undefined && <small>weight {pct(item.weight)}</small>}
       </div>
 
       {item.reasons?.length > 0 && (
@@ -290,7 +301,10 @@ function StripWitness({ code, compareKey, atParam, label }) {
           <p className="mb-1">
             <strong>{text}</strong>
           </p>
-          <div className="strip-row" aria-label={r ? "Dusk strips" : "Dawn strips"}>
+          <div
+            className="strip-row"
+            aria-label={r ? "Dusk strips" : "Dawn strips"}
+          >
             {(item.names?.[r] || []).map((tok, col) => {
               const id = tok.slice(0, -1);
               const frag = c.fragments.find((f) => f.id === id);
@@ -328,7 +342,8 @@ function StripWitness({ code, compareKey, atParam, label }) {
                   {cards.map((cr, i) => (
                     <span key={i}>
                       {fact(cr)} (card: {cr.yes ? "yes" : "no"}, actual:{" "}
-                      {cr.actual ? "yes" : "no"}){i < cards.length - 1 ? "; " : ""}
+                      {cr.actual ? "yes" : "no"})
+                      {i < cards.length - 1 ? "; " : ""}
                     </span>
                   ))}
                 </div>
@@ -435,7 +450,9 @@ function Table() {
               <div className="no-print">
                 <button
                   type="button"
-                  onClick={() => dispatch(uiSlice.actions.setPinned([activeKey]))}
+                  onClick={() =>
+                    dispatch(uiSlice.actions.setPinned([activeKey]))
+                  }
                 >
                   Pin for comparison
                 </button>
@@ -512,7 +529,8 @@ function Table() {
             }}
           >
             <label>
-              Check manual arrangement (e.g. A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+)
+              Check manual arrangement (e.g.
+              A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+)
               <input
                 value={manualInput}
                 onChange={(e) => setManualInput(e.target.value)}
@@ -524,7 +542,9 @@ function Table() {
           </form>
           {checkResult && !checkResult.admitted && (
             <div className="paper preview-box mt-2">
-              <span className="badge-tag badge-preview">Rejected (draft kept)</span>
+              <span className="badge-tag badge-preview">
+                Rejected (draft kept)
+              </span>
               <ul>
                 {(checkResult.reasons || []).map((r, i) => (
                   <li key={i}>{r}</li>
@@ -576,7 +596,9 @@ function Table() {
 
         <aside className="col-lg-5">
           <h2>Fragment tray</h2>
-          <p className="small">Select any fragment to inspect marks and constraints.</p>
+          <p className="small">
+            Select any fragment to inspect marks and constraints.
+          </p>
           <div className="tray">
             {c.fragments.map((t) => (
               <button
@@ -586,7 +608,8 @@ function Table() {
                 onClick={() => dispatch(uiSlice.actions.selectFrag(t.id))}
               >
                 <small>
-                  {t.id} / {t.marks} {t.turn ? "↻" : ""} · col {t.slots.join(",")}
+                  {t.id} / {t.marks} {t.turn ? "↻" : ""} · col{" "}
+                  {t.slots.join(",")}
                 </small>
                 <span>{t.words}</span>
               </button>
@@ -607,14 +630,19 @@ function Table() {
                 <b>Cards:</b>{" "}
                 {constrainingCards.length
                   ? constrainingCards
-                      .map((cr) => `${cr.box}: ${fact(cr)} (${cr.yes ? "yes" : "no"})`)
+                      .map(
+                        (cr) =>
+                          `${cr.box}: ${fact(cr)} (${cr.yes ? "yes" : "no"})`,
+                      )
                       .join("; ")
                   : "none"}
               </p>
               <p className="mb-0">
                 <b>Inspections:</b>{" "}
                 {constrainingTests.length
-                  ? constrainingTests.map((t) => `${t.id}: ${fact(t)}`).join("; ")
+                  ? constrainingTests
+                      .map((t) => `${t.id}: ${fact(t)}`)
+                      .join("; ")
                   : "none"}
               </p>
             </div>
@@ -644,8 +672,8 @@ function PolicyTree({ node, depth = 0 }) {
       {node.branches?.map((b) => (
         <div key={b.answer} className="mb-1">
           <small>
-            {b.answer} (p={pct(b.probability)}, n={b.size}, budget→{b.budgetAfter}
-            , blank:{b.blankAvailableAfter ? "avail" : "used"})
+            {b.answer} (p={pct(b.probability)}, n={b.size}, budget→
+            {b.budgetAfter}, blank:{b.blankAvailableAfter ? "avail" : "used"})
           </small>
           {b.child && <PolicyTree node={b.child} depth={depth + 1} />}
         </div>
@@ -655,7 +683,8 @@ function PolicyTree({ node, depth = 0 }) {
 }
 
 function Lab() {
-  const { s, c, path, role, send, run, isPinned, atParam } = useContext(FolioCtx);
+  const { s, c, path, role, send, run, isPinned, atParam } =
+    useContext(FolioCtx);
   const [guide, setGuide] = useState(null);
   const [depth, setDepth] = useState(2);
 
@@ -683,12 +712,18 @@ function Lab() {
                 </button>
               )}
               {role === "curator" && s.phase === "Study" && (
-                <button type="button" onClick={() => send({ action: "submit" })}>
+                <button
+                  type="button"
+                  onClick={() => send({ action: "submit" })}
+                >
                   Submit for review
                 </button>
               )}
               {role === "historian" && s.phase === "Review" && (
-                <button type="button" onClick={() => send({ action: "publish" })}>
+                <button
+                  type="button"
+                  onClick={() => send({ action: "publish" })}
+                >
                   Publish finding
                 </button>
               )}
@@ -717,7 +752,11 @@ function Lab() {
 
           <p>
             Consumed patches:{" "}
-            <b>{s.consumedPatches?.length ? s.consumedPatches.join(", ") : "none"}</b>{" "}
+            <b>
+              {s.consumedPatches?.length
+                ? s.consumedPatches.join(", ")
+                : "none"}
+            </b>{" "}
             · Blank allowance: <b>{s.blankUsed ? "used" : "available"}</b>
           </p>
 
@@ -777,7 +816,10 @@ function Lab() {
                 onSubmit={(e) => {
                   e.preventDefault();
                   const d = new FormData(e.target);
-                  send({ action: "revise", ...Object.fromEntries(d.entries()) });
+                  send({
+                    action: "revise",
+                    ...Object.fromEntries(d.entries()),
+                  });
                 }}
               >
                 <h3>Transcript appeal / revision</h3>
@@ -820,7 +862,8 @@ function Lab() {
           ) : guide ? (
             <>
               <p>
-                Preferred: <span className="badge-tag">{guide.preferred?.decision}</span> ·{" "}
+                Preferred:{" "}
+                <span className="badge-tag">{guide.preferred?.decision}</span> ·{" "}
                 {guide.states} states · {guide.elapsedMs} ms
               </p>
               {guide.greedy && (
@@ -878,7 +921,10 @@ function Archive() {
   }, [s.version, path]);
 
   useEffect(() => {
-    const q = atParam !== null && atParam !== "" ? `?at=${encodeURIComponent(atParam)}` : "";
+    const q =
+      atParam !== null && atParam !== ""
+        ? `?at=${encodeURIComponent(atParam)}`
+        : "";
     api(`${path}/explanation${q}`)
       .then(setExplanation)
       .catch(() => setExplanation(null));
@@ -886,7 +932,10 @@ function Archive() {
 
   const exportCertificate = () =>
     run(async () => {
-      const q = atParam !== null && atParam !== "" ? `?at=${encodeURIComponent(atParam)}` : "";
+      const q =
+        atParam !== null && atParam !== ""
+          ? `?at=${encodeURIComponent(atParam)}`
+          : "";
       const cert = await api(`${path}/certificate${q}`);
       const blob = new Blob([JSON.stringify(cert, null, 2)], {
         type: "application/json",
@@ -901,11 +950,19 @@ function Archive() {
         <button type="button" onClick={() => setAtParam("")}>
           Return to live
         </button>
-        <button type="button" className="secondary-btn" onClick={exportCertificate}>
+        <button
+          type="button"
+          className="secondary-btn"
+          onClick={exportCertificate}
+        >
           Build certificate
         </button>
         {certUrl && (
-          <a className="ms-2" download={`${id}-v${s.version}-cert.json`} href={certUrl}>
+          <a
+            className="ms-2"
+            download={`${id}-v${s.version}-cert.json`}
+            href={certUrl}
+          >
             Download certificate
           </a>
         )}
@@ -919,7 +976,11 @@ function Archive() {
         >
           Export journal
         </a>
-        <button type="button" className="secondary-btn ms-2" onClick={() => window.print()}>
+        <button
+          type="button"
+          className="secondary-btn ms-2"
+          onClick={() => window.print()}
+        >
           Print finding
         </button>
       </div>
@@ -941,7 +1002,9 @@ function Archive() {
               Minimal support:{" "}
               <b>
                 {explanation.minimal.length
-                  ? explanation.minimal.map((r) => `${r.test}=${r.answer}`).join(", ")
+                  ? explanation.minimal
+                      .map((r) => `${r.test}=${r.answer}`)
+                      .join(", ")
                   : "∅ (opening evidence alone)"}
               </b>{" "}
               (checked {explanation.testedSmallerCount} smaller subsets)
@@ -952,14 +1015,18 @@ function Archive() {
               MUS:{" "}
               <b>
                 {explanation.minimalConflict.length
-                  ? explanation.minimalConflict.map((r) => `${r.test}=${r.answer}`).join(", ")
+                  ? explanation.minimalConflict
+                      .map((r) => `${r.test}=${r.answer}`)
+                      .join(", ")
                   : "opening evidence"}
               </b>{" "}
               · MCS withdrawal:{" "}
               <b>
                 {explanation.minimalWithdrawal === null
                   ? "cannot repair"
-                  : explanation.minimalWithdrawal.map((r) => `${r.test}=${r.answer}`).join(", ")}
+                  : explanation.minimalWithdrawal
+                      .map((r) => `${r.test}=${r.answer}`)
+                      .join(", ")}
               </b>
             </p>
           )}
@@ -988,7 +1055,8 @@ function Archive() {
                 v{e.version}
               </button>{" "}
               <b>{e.actor}</b> / {e.command.action} {e.command.test}{" "}
-              {e.command.answer} {e.command.reason ? `— "${e.command.reason}"` : ""}
+              {e.command.answer}{" "}
+              {e.command.reason ? `— "${e.command.reason}"` : ""}
             </div>
           ))}
         </section>
@@ -1050,11 +1118,14 @@ function Desk({ role, logout, onAuthExpired }) {
   const dispatch = useDispatch();
   const c = useSelector((st) => st.collection);
   const [msg, setMsg] = useState("");
-  const { folio: s, setFolio, error, conn, refresh, isPinned } = useFolio(
-    id,
-    atParam,
-    onAuthExpired,
-  );
+  const {
+    folio: s,
+    setFolio,
+    error,
+    conn,
+    refresh,
+    isPinned,
+  } = useFolio(id, atParam, onAuthExpired);
   const path = "api/folio/" + id;
 
   useEffect(() => {
@@ -1138,7 +1209,9 @@ function Desk({ role, logout, onAuthExpired }) {
       </nav>
 
       <div className="status-bar" aria-live="polite">
-        <span className={`badge-tag ${isPinned ? "badge-pinned" : "badge-live"}`}>
+        <span
+          className={`badge-tag ${isPinned ? "badge-pinned" : "badge-live"}`}
+        >
           {isPinned ? `Pinned v${atParam}` : "Live"}
         </span>
         <span className="badge-tag">{conn}</span>
@@ -1161,7 +1234,19 @@ function Desk({ role, logout, onAuthExpired }) {
 
       {s && c ? (
         <FolioCtx.Provider
-          value={{ s, c, path, id, run, send, role, atParam, setAtParam, isPinned, dispatch }}
+          value={{
+            s,
+            c,
+            path,
+            id,
+            run,
+            send,
+            role,
+            atParam,
+            setAtParam,
+            isPinned,
+            dispatch,
+          }}
         >
           <Routes key={id}>
             <Route path="/" element={<Table />} />

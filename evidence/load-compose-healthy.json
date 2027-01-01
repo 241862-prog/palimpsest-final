@@ -1,0 +1,30 @@
+﻿{
+  "base": "http://127.0.0.1:8088",
+  "seed": 20270101,
+  "warmupOps": 100,
+  "totalOps": 1000,
+  "clients": 20,
+  "elapsedSeconds": 1.759,
+  "throughputOpsPerSec": 568.39,
+  "readsOk": 793,
+  "decisionsOk": 120,
+  "deliberateConflicts409": 87,
+  "unexpectedFailures": 0,
+  "errors": 0,
+  "readP50ms": 21.31,
+  "readP95ms": 52.69,
+  "writeP50ms": 74.81,
+  "writeP95ms": 166.79,
+  "overallP50ms": 22.67,
+  "overallP95ms": 85.79,
+  "requestsByReplica": {
+    "ab0aaeb6a5c0": 499,
+    "2834adbc43e9": 501
+  },
+  "journalReconciliationSample": {
+    "checked": 20,
+    "reconciled": 20,
+    "missing": 0
+  },
+  "acceptedKeyCount": 120
+}

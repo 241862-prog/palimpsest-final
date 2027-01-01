@@ -1,7 +1,10 @@
 body {
   background: #f5f1e8;
   color: #232822;
-  font: 16px/1.5 system-ui, -apple-system, sans-serif;
+  font:
+    16px/1.5 system-ui,
+    -apple-system,
+    sans-serif;
 }
 h1,
 h2,
