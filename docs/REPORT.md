@@ -2,9 +2,27 @@
 
 **Exam:** CS-301L Full Stack Web Development Lab — Final Exam Fall 2026 (Slot 2)  
 **Problem:** *PALIMPSEST: The Word That Condemned a Queen* (150 Marks)  
-**Baseline commit:** `baseline` tag (untouched starter repository)
+**Roll number:** `241862`  
+**Repository:** https://github.com/241862-prog/palimpsest-final  
+**Baseline commit:** `baseline` tag (`1dfe6be`, untouched starter repository)
 
-## 1. Summary of Defects Found & Fixed
+## 1. What the Archive Now Says (Verified Outputs)
+
+| Stage (Flood Depositions) | Finding | Arrangements | Denied / Affirmed | Opposing Pairs | Next Inspection |
+|---|---|---|---|---|---|
+| Opening | Disputed | 32 | 16 / 16 | 256 | `T6` (worst 6, exp 0.384, cost 3.47) |
+| `T4 = yes` | Disputed | 8 | 4 / 4 | 16 | `T9` (worst 0, exp 0, cost 1.40) |
+| `T4 = yes, T5 = no` | **Affirmed** | 4 | 0 / 4 | 0 | `STOP` (cost 0) |
+| If `T4` had been blank | Disputed | 32 | 16 / 16 | 256 | `T6` (worst 6, exp 3.75, cost 2.625) |
+| `T4 = yes`, if `T5` had been blank | Disputed | 8 | 4 / 4 | 16 | `T9` (worst 0, exp 0, cost 1.00) |
+
+- **Flood Depositions (`hearing-final`, 7 commands):** `Affirmed`. Smallest explanation is **`T4 = yes` and `T5 = no`** together; neither alone establishes the finding.
+- **Ash Copy before correction (v7):** `Conflict` (0 surviving). Minimal conflict core (MUS) is **`L1 = yes, L2 = yes, L3 = no`**. Minimal withdrawal (MCS) restoring consistency is **`L1 = yes`** alone. Authorising `L4` is blocked (`409`).
+- **Ash Copy after correction (v8, `L3` revised to `yes`):** `Affirmed` with `1` arrangement. Minimal explanation is now **`L1 = yes`** alone. The correction consumed no credits or patches.
+- **Shared-patch demonstration:** In a modified copy of Flood at `T1 = yes` with 2 credits left, adding patch `E1` to `T9` (so it shares `E1` with `T7`) flips the exact policy from **`T9`** (`worst 36, exp 18.08`) to **`T4`** (`worst 64, exp 20.00` vs `T9` `worst 64, exp 20.48` and `T7` `worst 64, exp 23.04`).
+- These findings describe what the surviving documents say, **not** a historical verdict on the queen's conduct.
+
+## 2. Summary of Defects Found & Fixed
 
 Every change was verified against the exam paper PDF and tested with automated checks (`32/32` passing in `tests/archive.test.cjs`).
 
@@ -49,7 +67,7 @@ Every change was verified against the exam paper PDF and tested with automated c
     - Interactive strip tiles, fragment tray inspector showing marks/slots/constraining cards & tests, manual arrangement checker preserving draft on refusal, read-only temporary allowance & withdrawal previews, museum label, expandable policy tree with greedy comparison, minimal explanation / MUS / MCS display, certificate export, print styles, non-colour-only badges (`[CHANGED]`, `[DENIES]`, `[AFFIRMS]`, `[PREVIEW]`).
     - Responsive CSS for 390px and 1366px.
 
-## 2. Real Measured Results
+## 3. Real Measured Results
 
 ### Seam Model (`scripts/train.cjs`, `scripts/evaluate.cjs`)
 Shipped model preserved at `data/model.logit-1.json`. New split: batches **1–75** fit (1,350 rows), **76–90** dev selection (270 rows), **91–120** untouched final test (540 rows). Data hash: `0e30fd835e059124`.
@@ -106,7 +124,7 @@ Single-process SQLite profile (`100` warm-up reads, `1,000` operations, `20` cli
 - Write p50: **`212.87 ms`**, Write p95: **`304.26 ms`**
 - Journal reconciliation sample: **`20/20`** reconciled, `0` missing.
 
-## 3. Marks Mapping (150 Marks)
+## 4. Marks Mapping (150 Marks)
 
 | Criterion | Marks | Status & Evidence |
 |---|---|---|
@@ -121,7 +139,7 @@ Single-process SQLite profile (`100` warm-up reads, `1,000` operations, `20` cli
 | Individual engineering practice | 6 | Done (`baseline` git tag, `DECISIONS.md`, `BOARD.md`, `RELEASE_RECORD.md`, `AI_USAGE.md`, `VIVA.md`) |
 | Individual practical defence | 20 | Prepared (`docs/VIVA.md`) |
 
-## 4. Remaining External / Manual Items
+## 5. Remaining External / Manual Items
 - **Push to your private GitHub repo** (requires your credentials — exact commands in `docs/RELEASE_RECORD.md`) and trigger GitHub Actions + create GitHub Projects board from `docs/BOARD.md`.
 - **Playwright browser E2E tests:** **NOT RUN** (not installed in `package.json`).
 - **Independent user observation session** & **interactive drag/swap strip builder** (optional UI polish).
