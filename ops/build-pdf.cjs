@@ -40,6 +40,12 @@ const close = () => {
     tbl = false;
   }
 };
+const closeOnlyTbl = () => {
+  if (tbl) {
+    out.push("</table>");
+    tbl = false;
+  }
+};
 
 for (const raw of md.split(/\r?\n/)) {
   const t = raw.trim();
@@ -82,12 +88,9 @@ for (const raw of md.split(/\r?\n/)) {
     }
     out.push("<li>" + fmt(t.slice(2)) + "</li>");
   } else if (/^\d+\.\s/.test(t)) {
-    if (!ol) {
-      close();
-      ol = true;
-      out.push("<ol>");
-    }
-    out.push("<li>" + fmt(t.replace(/^\d+\.\s/, "")) + "</li>");
+    close();
+    const m = /^(\d+)\.\s(.*)$/.exec(t);
+    out.push("<p style='margin:5px 0 2px 14px;text-indent:-14px'><b>" + m[1] + ".</b> " + fmt(m[2]) + "</p>");
   } else {
     close();
     out.push("<p>" + fmt(t) + "</p>");
