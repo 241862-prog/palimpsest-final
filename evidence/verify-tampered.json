@@ -1,0 +1,10 @@
+{
+  "valid": false,
+  "legal": false,
+  "optimal": false,
+  "firstError": "Verdict mismatch: claimed 'Affirmed', independently computed 'Disputed'",
+  "errors": [
+    "Verdict mismatch: claimed 'Affirmed', independently computed 'Disputed'",
+    "Policy mismatch: claimed {\"decision\":\"STOP\",\"worst\":6,\"expected\":0.3840000000000001,\"expectedCost\":3.4699999999999998}, expected {\"decision\":\"T6\",\"worst\":6,\"expected\":0.3840000000000001,\"expectedCost\":3.4699999999999998}"
+  ]
+}

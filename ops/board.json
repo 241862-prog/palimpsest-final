@@ -7,16 +7,8 @@
       "type": "timeseries",
       "id": 1,
       "title": "Seconds at p95",
-      "gridPos": {
-        "x": 0,
-        "y": 0,
-        "w": 12,
-        "h": 8
-      },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "evidence"
-      },
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "evidence" },
       "targets": [
         {
           "expr": "histogram_quantile(0.95, sum by (le, instance) (rate(palimpsest_http_seconds_bucket[2m])))",
@@ -27,17 +19,22 @@
     {
       "type": "timeseries",
       "id": 2,
+      "title": "Traffic by replica (req/s)",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "evidence" },
+      "targets": [
+        {
+          "expr": "sum by (instance) (rate(palimpsest_http_seconds_count[2m]))",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "id": 3,
       "title": "HTTP responses per second",
-      "gridPos": {
-        "x": 12,
-        "y": 0,
-        "w": 12,
-        "h": 8
-      },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "evidence"
-      },
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "evidence" },
       "targets": [
         {
           "expr": "sum by (status) (rate(palimpsest_http_seconds_count[2m]))",
@@ -47,39 +44,36 @@
     },
     {
       "type": "timeseries",
-      "id": 3,
-      "title": "Read paths per second",
-      "gridPos": {
-        "x": 0,
-        "y": 8,
-        "w": 12,
-        "h": 8
-      },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "evidence"
-      },
+      "id": 4,
+      "title": "HTTP failure rate (5xx / total)",
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "evidence" },
       "targets": [
         {
-          "expr": "sum by (result) (rate(palimpsest_cache_reads_total[2m]))",
+          "expr": "sum(rate(palimpsest_http_seconds_count{status=~\"5..\"}[2m])) / clamp_min(sum(rate(palimpsest_http_seconds_count[2m])), 0.001)",
           "refId": "A"
         }
       ]
     },
     {
       "type": "timeseries",
-      "id": 4,
-      "title": "Decisions per second",
-      "gridPos": {
-        "x": 12,
-        "y": 8,
-        "w": 12,
-        "h": 8
-      },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "evidence"
-      },
+      "id": 5,
+      "title": "Cache hit ratio",
+      "gridPos": { "x": 0, "y": 16, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "evidence" },
+      "targets": [
+        {
+          "expr": "sum(rate(palimpsest_cache_reads_total{result=\"hit\"}[2m])) / clamp_min(sum(rate(palimpsest_cache_reads_total[2m])), 0.001)",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "id": 6,
+      "title": "Accepted decisions per second",
+      "gridPos": { "x": 12, "y": 16, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "evidence" },
       "targets": [
         {
           "expr": "sum by (action) (rate(palimpsest_decisions_total[2m]))",
@@ -89,50 +83,31 @@
     },
     {
       "type": "timeseries",
-      "id": 5,
+      "id": 7,
       "title": "API reachability",
-      "gridPos": {
-        "x": 0,
-        "y": 16,
-        "w": 12,
-        "h": 8
-      },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "evidence"
-      },
+      "gridPos": { "x": 0, "y": 24, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "evidence" },
       "targets": [
         {
-          "expr": "up{folio=\"palimpsest\"}",
+          "expr": "up{job=\"palimpsest\"}",
           "refId": "A"
         }
       ]
     },
     {
       "type": "timeseries",
-      "id": 6,
+      "id": 8,
       "title": "Resident memory in bytes",
-      "gridPos": {
-        "x": 12,
-        "y": 16,
-        "w": 12,
-        "h": 8
-      },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "evidence"
-      },
+      "gridPos": { "x": 12, "y": 24, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "evidence" },
       "targets": [
         {
-          "expr": "process_resident_memory_bytes{folio=\"palimpsest\"}",
+          "expr": "process_resident_memory_bytes{job=\"palimpsest\"}",
           "refId": "A"
         }
       ]
     }
   ],
   "refresh": "5s",
-  "time": {
-    "from": "now-15m",
-    "to": "now"
-  }
+  "time": { "from": "now-15m", "to": "now" }
 }

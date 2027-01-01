@@ -1,0 +1,44 @@
+﻿
+> palimpsest-archive@1.0.0 test
+> node --test tests/*.test.cjs
+
+✔ 1. join matches identical internal marks (1.1762ms)
+✔ 2. join rejects mismatched marks (0.1584ms)
+✔ 3. join accepts unknown mark internally (0.1072ms)
+✔ 4. join forbids exterior markers ^ and $ at internal seams (0.0995ms)
+✔ 5. holds 'before' requires same row (starter regression) (0.1937ms)
+✔ 6. holds 'upper', 'same', and 'turned' (0.1294ms)
+✔ 7. disputed boxes count DISTINCT boxes, not cards (starter regression) (4.8555ms)
+✔ 8. physical arrangements and distinct transcriptions counted separately (7.8897ms)
+✔ 9. probability uses gap/25 matching training and clamps to [1e-9, 1-1e-9] (0.3815ms)
+✔ 10. offline model evaluation matches service probability exactly (0.3481ms)
+✔ 11. validateCollection accepts Flood and Ash and rejects malformed inputs (0.478ms)
+✔ 12. blank reading still consumes cost and patches (starter regression) (1.4252ms)
+✔ 13. recommend matches independent exact minimax solver on Flood (25.7591ms)
+✔ 14. recommend matches independent solver on Ash (2.1378ms)
+✔ 15. recommend matches independent solver across seeded random synthetic folios (6.0759ms)
+✔ 16. recommend suspends planning when folio is in Conflict (0.2814ms)
+✔ 17. recommend returns STOP with 0 cost when verdict is settled (0.1629ms)
+✔ 18. explainPlacement rejects bad keys with readable reasons (0.4901ms)
+✔ 19. flood analysis is invariant in counts across ranking models (5.9785ms)
+✔ 20. museum label is at most 90 words (0.1804ms)
+✔ 21. certificate passes independent verifier on Flood opening (22.0445ms)
+✔ 22. certificate passes independent verifier on Ash conflict and after appeal (1.4574ms)
+✔ 23. independent verifier rejects tampered verdict, counts, and policy (56.4805ms)
+✔ 24. explain finds minimal conflict (MUS) and withdrawal (MCS) on Ash (0.2404ms)
+✔ 25. explain finds empty or minimal support subset on Flood hearing (1.0992ms)
+✔ 26. decide enforces role restrictions (403) (0.5073ms)
+✔ 27. decide enforces action-specific payload fields (400) (0.2563ms)
+✔ 28. decide rejects revising a blank reading or keeping the same answer (0.8054ms)
+✔ 29. decide rejects authorising while in Conflict (Ash appeal rehearsal) (0.6209ms)
+✔ 30. sameCommand checks full canonical command payload (0.1225ms)
+✔ 31. view reports opening budget, patches, blankUsed, and modelVersion (0.3076ms)
+✔ 32. HTTP API enforces auth, DTOs, historical ?at=, idempotent replay, key reuse 409, and concurrency (2558.4238ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3322.9638

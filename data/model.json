@@ -1,11 +1,53 @@
 {
-  "version": "logit-1",
+  "version": "logit-poly-2",
+  "method": "logit-poly",
   "w": [
-    -2.798341906666752,
-    3.7573145194124864,
-    3.385013192620149,
-    -2.3300857622448325
+    -2.4497007868253338,
+    3.0223519686998004,
+    2.6260251744154965,
+    -1.6018850237107205,
+    1.0608032397006089,
+    -0.6343880336656247
   ],
-  "brier": 0.15953861292887558,
-  "trainingRows": 1620
+  "features": [
+    "1",
+    "ink/100",
+    "fibres/100",
+    "gap/25",
+    "(ink/100)*(fibres/100)",
+    "(gap/25)^2"
+  ],
+  "transformations": [
+    "ink clamped [0,100] scaled by 1/100",
+    "fibres clamped [0,100] scaled by 1/100",
+    "gap clamped [0,25] scaled by 1/25",
+    "interaction term ink*fibres",
+    "quadratic term gap^2",
+    "L2 regularization 0.0005 on non-intercept weights"
+  ],
+  "brier": 0.16061492542480596,
+  "trainingRows": 1620,
+  "fitRows": 1350,
+  "devRows": 270,
+  "testRows": 540,
+  "trainBatches": "1-75 (fit), 1-90 (refit)",
+  "devBatches": "76-90",
+  "testBatches": "91-120",
+  "selectionComparison": [
+    {
+      "method": "logit-poly",
+      "devBrier": 0.18476227762434874
+    },
+    {
+      "method": "logit",
+      "devBrier": 0.18483269679409556
+    },
+    {
+      "method": "constant",
+      "devBrier": 0.24509245541838098
+    }
+  ],
+  "dataHash": "0e30fd835e059124",
+  "seed": 9377,
+  "trainCommand": "npm run train"
 }

@@ -1,0 +1,29 @@
+{
+  "base": "http://127.0.0.1:3461",
+  "seed": 20270101,
+  "warmupOps": 100,
+  "totalOps": 1000,
+  "clients": 20,
+  "elapsedSeconds": 2.928,
+  "throughputOpsPerSec": 341.57,
+  "readsOk": 793,
+  "decisionsOk": 120,
+  "deliberateConflicts409": 87,
+  "unexpectedFailures": 0,
+  "errors": 0,
+  "readP50ms": 9.79,
+  "readP95ms": 34.3,
+  "writeP50ms": 212.87,
+  "writeP95ms": 304.26,
+  "overallP50ms": 15.31,
+  "overallP95ms": 239.04,
+  "requestsByReplica": {
+    "Gamma14": 1000
+  },
+  "journalReconciliationSample": {
+    "checked": 20,
+    "reconciled": 20,
+    "missing": 0
+  },
+  "acceptedKeyCount": 120
+}

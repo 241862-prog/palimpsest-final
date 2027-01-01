@@ -1,0 +1,306 @@
+﻿{
+  "activeModelVersion": "logit-poly-2",
+  "offlineVsServiceMaxDiff": 0,
+  "devSelection_76_90": {
+    "constant": 0.24509245541838098,
+    "logit": 0.18483269679409556,
+    "logitPoly": 0.18476227762434874
+  },
+  "testEvaluation_91_120": {
+    "constant": {
+      "n": 540,
+      "brier": 0.24363854595336043,
+      "bands": [
+        {
+          "band": "[0.0, 0.2)",
+          "n": 0,
+          "predicted": null,
+          "observed": null,
+          "empty": true
+        },
+        {
+          "band": "[0.2, 0.4)",
+          "n": 0,
+          "predicted": null,
+          "observed": null,
+          "empty": true
+        },
+        {
+          "band": "[0.4, 0.6)",
+          "n": 540,
+          "predicted": 0.4351851851851889,
+          "observed": 0.4185185185185185,
+          "empty": false
+        },
+        {
+          "band": "[0.6, 0.8)",
+          "n": 0,
+          "predicted": null,
+          "observed": null,
+          "empty": true
+        },
+        {
+          "band": "[0.8, 1.0]",
+          "n": 0,
+          "predicted": null,
+          "observed": null,
+          "empty": true
+        }
+      ]
+    },
+    "logit": {
+      "n": 540,
+      "brier": 0.15946624889864094,
+      "bands": [
+        {
+          "band": "[0.0, 0.2)",
+          "n": 148,
+          "predicted": 0.0998782332132141,
+          "observed": 0.07432432432432433,
+          "empty": false
+        },
+        {
+          "band": "[0.2, 0.4)",
+          "n": 124,
+          "predicted": 0.29607579538047063,
+          "observed": 0.25,
+          "empty": false
+        },
+        {
+          "band": "[0.4, 0.6)",
+          "n": 98,
+          "predicted": 0.49474259891355343,
+          "observed": 0.5102040816326531,
+          "empty": false
+        },
+        {
+          "band": "[0.6, 0.8)",
+          "n": 89,
+          "predicted": 0.6973116385060277,
+          "observed": 0.7191011235955056,
+          "empty": false
+        },
+        {
+          "band": "[0.8, 1.0]",
+          "n": 81,
+          "predicted": 0.8880750103960005,
+          "observed": 0.8641975308641975,
+          "empty": false
+        }
+      ]
+    },
+    "logitPoly": {
+      "n": 540,
+      "brier": 0.16061492542480596,
+      "bands": [
+        {
+          "band": "[0.0, 0.2)",
+          "n": 143,
+          "predicted": 0.1097857489542924,
+          "observed": 0.06293706293706294,
+          "empty": false
+        },
+        {
+          "band": "[0.2, 0.4)",
+          "n": 133,
+          "predicted": 0.29896373264985515,
+          "observed": 0.2781954887218045,
+          "empty": false
+        },
+        {
+          "band": "[0.4, 0.6)",
+          "n": 106,
+          "predicted": 0.5004152815233884,
+          "observed": 0.5094339622641509,
+          "empty": false
+        },
+        {
+          "band": "[0.6, 0.8)",
+          "n": 82,
+          "predicted": 0.7022929964365464,
+          "observed": 0.7317073170731707,
+          "empty": false
+        },
+        {
+          "band": "[0.8, 1.0]",
+          "n": 76,
+          "predicted": 0.889683080090921,
+          "observed": 0.868421052631579,
+          "empty": false
+        }
+      ]
+    },
+    "activeModel": {
+      "n": 540,
+      "brier": 0.16061492542480596,
+      "bands": [
+        {
+          "band": "[0.0, 0.2)",
+          "n": 143,
+          "predicted": 0.1097857489542924,
+          "observed": 0.06293706293706294,
+          "empty": false
+        },
+        {
+          "band": "[0.2, 0.4)",
+          "n": 133,
+          "predicted": 0.29896373264985515,
+          "observed": 0.2781954887218045,
+          "empty": false
+        },
+        {
+          "band": "[0.4, 0.6)",
+          "n": 106,
+          "predicted": 0.5004152815233884,
+          "observed": 0.5094339622641509,
+          "empty": false
+        },
+        {
+          "band": "[0.6, 0.8)",
+          "n": 82,
+          "predicted": 0.7022929964365464,
+          "observed": 0.7317073170731707,
+          "empty": false
+        },
+        {
+          "band": "[0.8, 1.0]",
+          "n": 76,
+          "predicted": 0.889683080090921,
+          "observed": 0.868421052631579,
+          "empty": false
+        }
+      ]
+    },
+    "shippedLogit1": {
+      "n": 540,
+      "brier": 0.15953861292887558,
+      "bands": [
+        {
+          "band": "[0.0, 0.2)",
+          "n": 148,
+          "predicted": 0.10071277786654717,
+          "observed": 0.07432432432432433,
+          "empty": false
+        },
+        {
+          "band": "[0.2, 0.4)",
+          "n": 122,
+          "predicted": 0.2963185660941012,
+          "observed": 0.2540983606557377,
+          "empty": false
+        },
+        {
+          "band": "[0.4, 0.6)",
+          "n": 98,
+          "predicted": 0.49291945498258877,
+          "observed": 0.5,
+          "empty": false
+        },
+        {
+          "band": "[0.6, 0.8)",
+          "n": 91,
+          "predicted": 0.6970090788635848,
+          "observed": 0.7142857142857143,
+          "empty": false
+        },
+        {
+          "band": "[0.8, 1.0]",
+          "n": 81,
+          "predicted": 0.889043182150472,
+          "observed": 0.8641975308641975,
+          "empty": false
+        }
+      ]
+    }
+  },
+  "worstPredictedRows": [
+    {
+      "batch": 97,
+      "ink": 17,
+      "fibres": 47,
+      "gap": 25,
+      "joined": 1,
+      "p": 0.054516965449517334,
+      "sqErr": 0.8939381686227892
+    },
+    {
+      "batch": 116,
+      "ink": 68,
+      "fibres": 96,
+      "gap": 2,
+      "joined": 0,
+      "p": 0.9362410965528566,
+      "sqErr": 0.8765473908744953
+    },
+    {
+      "batch": 93,
+      "ink": 39,
+      "fibres": 28,
+      "gap": 24,
+      "joined": 1,
+      "p": 0.07294424068377224,
+      "sqErr": 0.8594323808813876
+    }
+  ],
+  "floodModelComparison": {
+    "active": {
+      "model": "logit-poly-2",
+      "verdict": "Disputed",
+      "total": 32,
+      "transcriptions": 4,
+      "negative": 16,
+      "positive": 16,
+      "denialWeight": 0.49738235937334246,
+      "topKey": "A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+",
+      "seamDiffs": [
+        {
+          "row": 0,
+          "col": 3,
+          "aSeam": "D->N",
+          "bSeam": "D->I",
+          "aLogP": -0.1712589519969405,
+          "bLogP": -0.025327089039899935,
+          "diff": -0.14593186295704055
+        },
+        {
+          "row": 0,
+          "col": 5,
+          "aSeam": "P->G",
+          "bSeam": "O->H",
+          "aLogP": -0.029605388958391026,
+          "bLogP": -0.08379194521930762,
+          "diff": 0.05418655626091659
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "aSeam": "O->H",
+          "bSeam": "P->G",
+          "aLogP": -0.08379194521930762,
+          "bLogP": -0.029605388958391026,
+          "diff": -0.05418655626091659
+        }
+      ]
+    },
+    "shippedLogit1": {
+      "model": "logit-1",
+      "verdict": "Disputed",
+      "total": 32,
+      "negative": 16,
+      "positive": 16,
+      "denialWeight": 0.4982857629894365,
+      "topKey": "A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+"
+    },
+    "constant": {
+      "model": "constant-90",
+      "verdict": "Disputed",
+      "total": 32,
+      "transcriptions": 4,
+      "negative": 16,
+      "positive": 16,
+      "denialWeight": 0.5,
+      "topKey": "A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+"
+    },
+    "invariantAcrossModels": true
+  }
+}

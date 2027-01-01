@@ -1,0 +1,2215 @@
+{
+  "ok": true,
+  "replayedVersion": 0,
+  "phase": "Sealed",
+  "version": 0,
+  "pending": "",
+  "budget": 4,
+  "readings": [],
+  "collectionName": "The Flood Depositions",
+  "collectionHash": "167600ea3a2f66c4",
+  "modelVersion": "logit-poly-2",
+  "available": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6",
+    "T7",
+    "T8",
+    "T9"
+  ],
+  "consumedPatches": [],
+  "blankUsed": false,
+  "finding": {
+    "verdict": "Disputed",
+    "negative": 16,
+    "positive": 16,
+    "pairs": 256,
+    "total": 32,
+    "transcriptions": 4,
+    "allowance": 1,
+    "collectionName": "The Flood Depositions",
+    "modelVersion": "logit-poly-2",
+    "confidence": 0.49738235937334246,
+    "candidates": [
+      {
+        "key": "A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+",
+        "score": -0.4467466645928889,
+        "weight": 0.09337861570856636,
+        "denied": false,
+        "lines": [
+          "At dawn, the queen did indeed order the gates opened.",
+          "At dusk, the warden did not order the gates opened."
+        ],
+        "names": [
+          [
+            "A+",
+            "Q+",
+            "D+",
+            "I+",
+            "O+",
+            "H+"
+          ],
+          [
+            "B+",
+            "W+",
+            "E+",
+            "N+",
+            "P+",
+            "G+"
+          ]
+        ],
+        "rejected": [
+          "Reed"
+        ],
+        "rejectedByBox": {
+          "Reed": [
+            {
+              "box": "Reed",
+              "yes": true,
+              "kind": "upper",
+              "a": "E",
+              "b": "",
+              "actual": false
+            }
+          ]
+        },
+        "seams": [
+          {
+            "from": "A",
+            "to": "Q",
+            "row": 0,
+            "col": 1,
+            "ink": 92,
+            "fibres": 93,
+            "gap": 1,
+            "p": 0.9738038964981571,
+            "logP": -0.026545333908457907
+          },
+          {
+            "from": "Q",
+            "to": "D",
+            "row": 0,
+            "col": 2,
+            "ink": 84,
+            "fibres": 90,
+            "gap": 6,
+            "p": 0.9444579942283122,
+            "logP": -0.05714406711288574
+          },
+          {
+            "from": "D",
+            "to": "I",
+            "row": 0,
+            "col": 3,
+            "ink": 95,
+            "fibres": 91,
+            "gap": 1,
+            "p": 0.9749909510127723,
+            "logP": -0.025327089039899935
+          },
+          {
+            "from": "I",
+            "to": "O",
+            "row": 0,
+            "col": 4,
+            "ink": 87,
+            "fibres": 90,
+            "gap": 1,
+            "p": 0.9647256128501112,
+            "logP": -0.03591155709058227
+          },
+          {
+            "from": "O",
+            "to": "H",
+            "row": 0,
+            "col": 5,
+            "ink": 73,
+            "fibres": 89,
+            "gap": 5,
+            "p": 0.9196225680644681,
+            "logP": -0.08379194521930762
+          },
+          {
+            "from": "B",
+            "to": "W",
+            "row": 1,
+            "col": 1,
+            "ink": 97,
+            "fibres": 77,
+            "gap": 1,
+            "p": 0.9619932451213224,
+            "logP": -0.03874785004448986
+          },
+          {
+            "from": "W",
+            "to": "E",
+            "row": 1,
+            "col": 2,
+            "ink": 83,
+            "fibres": 85,
+            "gap": 4,
+            "p": 0.9408566979456341,
+            "logP": -0.0609644379801717
+          },
+          {
+            "from": "E",
+            "to": "N",
+            "row": 1,
+            "col": 3,
+            "ink": 95,
+            "fibres": 78,
+            "gap": 2,
+            "p": 0.9578589228135614,
+            "logP": -0.04305477405420638
+          },
+          {
+            "from": "N",
+            "to": "P",
+            "row": 1,
+            "col": 4,
+            "ink": 88,
+            "fibres": 92,
+            "gap": 6,
+            "p": 0.9553722525695743,
+            "logP": -0.045654221184496434
+          },
+          {
+            "from": "P",
+            "to": "G",
+            "row": 1,
+            "col": 5,
+            "ink": 99,
+            "fibres": 88,
+            "gap": 4,
+            "p": 0.9708285576391239,
+            "logP": -0.029605388958391026
+          }
+        ]
+      },
+      {
+        "key": "A+.Q+.D+.I+.O+.H+/B+.W+.E-.N+.P+.G+",
+        "score": -0.4467466645928889,
+        "weight": 0.09337861570856636,
+        "denied": false,
+        "lines": [
+          "At dawn, the queen did indeed order the gates opened.",
+          "At dusk, the warden did not order the gates opened."
+        ],
+        "names": [
+          [
+            "A+",
+            "Q+",
+            "D+",
+            "I+",
+            "O+",
+            "H+"
+          ],
+          [
+            "B+",
+            "W+",
+            "E-",
+            "N+",
+            "P+",
+            "G+"
+          ]
+        ],
+        "rejected": [
+          "Reed"
+        ],
+        "rejectedByBox": {
+          "Reed": [
+            {
+              "box": "Reed",
+              "yes": true,
+              "kind": "upper",
+              "a": "E",
+              "b": "",
+              "actual": false
+            }
+          ]
+        },
+        "seams": [
+          {
+            "from": "A",
+            "to": "Q",
+            "row": 0,
+            "col": 1,
+            "ink": 92,
+            "fibres": 93,
+            "gap": 1,
+            "p": 0.9738038964981571,
+            "logP": -0.026545333908457907
+          },
+          {
+            "from": "Q",
+            "to": "D",
+            "row": 0,
+            "col": 2,
+            "ink": 84,
+            "fibres": 90,
+            "gap": 6,
+            "p": 0.9444579942283122,
+            "logP": -0.05714406711288574
+          },
+          {
+            "from": "D",
+            "to": "I",
+            "row": 0,
+            "col": 3,
+            "ink": 95,
+            "fibres": 91,
+            "gap": 1,
+            "p": 0.9749909510127723,
+            "logP": -0.025327089039899935
+          },
+          {
+            "from": "I",
+            "to": "O",
+            "row": 0,
+            "col": 4,
+            "ink": 87,
+            "fibres": 90,
+            "gap": 1,
+            "p": 0.9647256128501112,
+            "logP": -0.03591155709058227
+          },
+          {
+            "from": "O",
+            "to": "H",
+            "row": 0,
+            "col": 5,
+            "ink": 73,
+            "fibres": 89,
+            "gap": 5,
+            "p": 0.9196225680644681,
+            "logP": -0.08379194521930762
+          },
+          {
+            "from": "B",
+            "to": "W",
+            "row": 1,
+            "col": 1,
+            "ink": 97,
+            "fibres": 77,
+            "gap": 1,
+            "p": 0.9619932451213224,
+            "logP": -0.03874785004448986
+          },
+          {
+            "from": "W",
+            "to": "E",
+            "row": 1,
+            "col": 2,
+            "ink": 83,
+            "fibres": 85,
+            "gap": 4,
+            "p": 0.9408566979456341,
+            "logP": -0.0609644379801717
+          },
+          {
+            "from": "E",
+            "to": "N",
+            "row": 1,
+            "col": 3,
+            "ink": 95,
+            "fibres": 78,
+            "gap": 2,
+            "p": 0.9578589228135614,
+            "logP": -0.04305477405420638
+          },
+          {
+            "from": "N",
+            "to": "P",
+            "row": 1,
+            "col": 4,
+            "ink": 88,
+            "fibres": 92,
+            "gap": 6,
+            "p": 0.9553722525695743,
+            "logP": -0.045654221184496434
+          },
+          {
+            "from": "P",
+            "to": "G",
+            "row": 1,
+            "col": 5,
+            "ink": 99,
+            "fibres": 88,
+            "gap": 4,
+            "p": 0.9708285576391239,
+            "logP": -0.029605388958391026
+          }
+        ]
+      },
+      {
+        "key": "A+.Q+.D+.N+.P+.G+/B+.W+.E+.I+.O+.H+",
+        "score": -0.6220953725295842,
+        "weight": 0.07836000502586041,
+        "denied": true,
+        "lines": [
+          "At dawn, the queen did not order the gates opened.",
+          "At dusk, the warden did indeed order the gates opened."
+        ],
+        "names": [
+          [
+            "A+",
+            "Q+",
+            "D+",
+            "N+",
+            "P+",
+            "G+"
+          ],
+          [
+            "B+",
+            "W+",
+            "E+",
+            "I+",
+            "O+",
+            "H+"
+          ]
+        ],
+        "rejected": [
+          "Reed"
+        ],
+        "rejectedByBox": {
+          "Reed": [
+            {
+              "box": "Reed",
+              "yes": true,
+              "kind": "upper",
+              "a": "E",
+              "b": "",
+              "actual": false
+            }
+          ]
+        },
+        "seams": [
+          {
+            "from": "A",
+            "to": "Q",
+            "row": 0,
+            "col": 1,
+            "ink": 92,
+            "fibres": 93,
+            "gap": 1,
+            "p": 0.9738038964981571,
+            "logP": -0.026545333908457907
+          },
+          {
+            "from": "Q",
+            "to": "D",
+            "row": 0,
+            "col": 2,
+            "ink": 84,
+            "fibres": 90,
+            "gap": 6,
+            "p": 0.9444579942283122,
+            "logP": -0.05714406711288574
+          },
+          {
+            "from": "D",
+            "to": "N",
+            "row": 0,
+            "col": 3,
+            "ink": 84,
+            "fibres": 55,
+            "gap": 5,
+            "p": 0.8426033513978453,
+            "logP": -0.1712589519969405
+          },
+          {
+            "from": "N",
+            "to": "P",
+            "row": 0,
+            "col": 4,
+            "ink": 88,
+            "fibres": 92,
+            "gap": 6,
+            "p": 0.9553722525695743,
+            "logP": -0.045654221184496434
+          },
+          {
+            "from": "P",
+            "to": "G",
+            "row": 0,
+            "col": 5,
+            "ink": 99,
+            "fibres": 88,
+            "gap": 4,
+            "p": 0.9708285576391239,
+            "logP": -0.029605388958391026
+          },
+          {
+            "from": "B",
+            "to": "W",
+            "row": 1,
+            "col": 1,
+            "ink": 97,
+            "fibres": 77,
+            "gap": 1,
+            "p": 0.9619932451213224,
+            "logP": -0.03874785004448986
+          },
+          {
+            "from": "W",
+            "to": "E",
+            "row": 1,
+            "col": 2,
+            "ink": 83,
+            "fibres": 85,
+            "gap": 4,
+            "p": 0.9408566979456341,
+            "logP": -0.0609644379801717
+          },
+          {
+            "from": "E",
+            "to": "I",
+            "row": 1,
+            "col": 3,
+            "ink": 74,
+            "fibres": 86,
+            "gap": 2,
+            "p": 0.9300921431993191,
+            "logP": -0.07247161903386126
+          },
+          {
+            "from": "I",
+            "to": "O",
+            "row": 1,
+            "col": 4,
+            "ink": 87,
+            "fibres": 90,
+            "gap": 1,
+            "p": 0.9647256128501112,
+            "logP": -0.03591155709058227
+          },
+          {
+            "from": "O",
+            "to": "H",
+            "row": 1,
+            "col": 5,
+            "ink": 73,
+            "fibres": 89,
+            "gap": 5,
+            "p": 0.9196225680644681,
+            "logP": -0.08379194521930762
+          }
+        ]
+      },
+      {
+        "key": "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+        "score": -0.6220953725295842,
+        "weight": 0.07836000502586041,
+        "denied": true,
+        "lines": [
+          "At dawn, the queen did not order the gates opened.",
+          "At dusk, the warden did indeed order the gates opened."
+        ],
+        "names": [
+          [
+            "A+",
+            "Q+",
+            "D+",
+            "N+",
+            "P+",
+            "G+"
+          ],
+          [
+            "B+",
+            "W+",
+            "E-",
+            "I+",
+            "O+",
+            "H+"
+          ]
+        ],
+        "rejected": [
+          "Reed"
+        ],
+        "rejectedByBox": {
+          "Reed": [
+            {
+              "box": "Reed",
+              "yes": true,
+              "kind": "upper",
+              "a": "E",
+              "b": "",
+              "actual": false
+            }
+          ]
+        },
+        "seams": [
+          {
+            "from": "A",
+            "to": "Q",
+            "row": 0,
+            "col": 1,
+            "ink": 92,
+            "fibres": 93,
+            "gap": 1,
+            "p": 0.9738038964981571,
+            "logP": -0.026545333908457907
+          },
+          {
+            "from": "Q",
+            "to": "D",
+            "row": 0,
+            "col": 2,
+            "ink": 84,
+            "fibres": 90,
+            "gap": 6,
+            "p": 0.9444579942283122,
+            "logP": -0.05714406711288574
+          },
+          {
+            "from": "D",
+            "to": "N",
+            "row": 0,
+            "col": 3,
+            "ink": 84,
+            "fibres": 55,
+            "gap": 5,
+            "p": 0.8426033513978453,
+            "logP": -0.1712589519969405
+          },
+          {
+            "from": "N",
+            "to": "P",
+            "row": 0,
+            "col": 4,
+            "ink": 88,
+            "fibres": 92,
+            "gap": 6,
+            "p": 0.9553722525695743,
+            "logP": -0.045654221184496434
+          },
+          {
+            "from": "P",
+            "to": "G",
+            "row": 0,
+            "col": 5,
+            "ink": 99,
+            "fibres": 88,
+            "gap": 4,
+            "p": 0.9708285576391239,
+            "logP": -0.029605388958391026
+          },
+          {
+            "from": "B",
+            "to": "W",
+            "row": 1,
+            "col": 1,
+            "ink": 97,
+            "fibres": 77,
+            "gap": 1,
+            "p": 0.9619932451213224,
+            "logP": -0.03874785004448986
+          },
+          {
+            "from": "W",
+            "to": "E",
+            "row": 1,
+            "col": 2,
+            "ink": 83,
+            "fibres": 85,
+            "gap": 4,
+            "p": 0.9408566979456341,
+            "logP": -0.0609644379801717
+          },
+          {
+            "from": "E",
+            "to": "I",
+            "row": 1,
+            "col": 3,
+            "ink": 74,
+            "fibres": 86,
+            "gap": 2,
+            "p": 0.9300921431993191,
+            "logP": -0.07247161903386126
+          },
+          {
+            "from": "I",
+            "to": "O",
+            "row": 1,
+            "col": 4,
+            "ink": 87,
+            "fibres": 90,
+            "gap": 1,
+            "p": 0.9647256128501112,
+            "logP": -0.03591155709058227
+          },
+          {
+            "from": "O",
+            "to": "H",
+            "row": 1,
+            "col": 5,
+            "ink": 73,
+            "fibres": 89,
+            "gap": 5,
+            "p": 0.9196225680644681,
+            "logP": -0.08379194521930762
+          }
+        ]
+      },
+      {
+        "key": "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+        "score": -0.8261391670435987,
+        "weight": 0.06389683711243123,
+        "denied": true,
+        "lines": [
+          "At dawn, the queen did not order the gates opened.",
+          "At dusk, the warden did indeed order the gates opened."
+        ],
+        "names": [
+          [
+            "A+",
+            "Q+",
+            "E+",
+            "N+",
+            "P+",
+            "G+"
+          ],
+          [
+            "B+",
+            "W+",
+            "D+",
+            "I+",
+            "O+",
+            "H+"
+          ]
+        ],
+        "rejected": [
+          "Ochre"
+        ],
+        "rejectedByBox": {
+          "Ochre": [
+            {
+              "box": "Ochre",
+              "yes": true,
+              "kind": "same",
+              "a": "D",
+              "b": "Q",
+              "actual": false
+            }
+          ]
+        },
+        "seams": [
+          {
+            "from": "A",
+            "to": "Q",
+            "row": 0,
+            "col": 1,
+            "ink": 92,
+            "fibres": 93,
+            "gap": 1,
+            "p": 0.9738038964981571,
+            "logP": -0.026545333908457907
+          },
+          {
+            "from": "Q",
+            "to": "E",
+            "row": 0,
+            "col": 2,
+            "ink": 63,
+            "fibres": 87,
+            "gap": 9,
+            "p": 0.8404464737337206,
+            "logP": -0.17382201199989245
+          },
+          {
+            "from": "E",
+            "to": "N",
+            "row": 0,
+            "col": 3,
+            "ink": 95,
+            "fibres": 78,
+            "gap": 2,
+            "p": 0.9578589228135614,
+            "logP": -0.04305477405420638
+          },
+          {
+            "from": "N",
+            "to": "P",
+            "row": 0,
+            "col": 4,
+            "ink": 88,
+            "fibres": 92,
+            "gap": 6,
+            "p": 0.9553722525695743,
+            "logP": -0.045654221184496434
+          },
+          {
+            "from": "P",
+            "to": "G",
+            "row": 0,
+            "col": 5,
+            "ink": 99,
+            "fibres": 88,
+            "gap": 4,
+            "p": 0.9708285576391239,
+            "logP": -0.029605388958391026
+          },
+          {
+            "from": "B",
+            "to": "W",
+            "row": 1,
+            "col": 1,
+            "ink": 97,
+            "fibres": 77,
+            "gap": 1,
+            "p": 0.9619932451213224,
+            "logP": -0.03874785004448986
+          },
+          {
+            "from": "W",
+            "to": "D",
+            "row": 1,
+            "col": 2,
+            "ink": 62,
+            "fibres": 62,
+            "gap": 7,
+            "p": 0.7234824461977762,
+            "logP": -0.32367899554387475
+          },
+          {
+            "from": "D",
+            "to": "I",
+            "row": 1,
+            "col": 3,
+            "ink": 95,
+            "fibres": 91,
+            "gap": 1,
+            "p": 0.9749909510127723,
+            "logP": -0.025327089039899935
+          },
+          {
+            "from": "I",
+            "to": "O",
+            "row": 1,
+            "col": 4,
+            "ink": 87,
+            "fibres": 90,
+            "gap": 1,
+            "p": 0.9647256128501112,
+            "logP": -0.03591155709058227
+          },
+          {
+            "from": "O",
+            "to": "H",
+            "row": 1,
+            "col": 5,
+            "ink": 73,
+            "fibres": 89,
+            "gap": 5,
+            "p": 0.9196225680644681,
+            "logP": -0.08379194521930762
+          }
+        ]
+      },
+      {
+        "key": "A+.Q+.E+.N+.P+.G+/B+.W+.D-.I+.O+.H+",
+        "score": -0.8261391670435987,
+        "weight": 0.06389683711243123,
+        "denied": true,
+        "lines": [
+          "At dawn, the queen did not order the gates opened.",
+          "At dusk, the warden did indeed order the gates opened."
+        ],
+        "names": [
+          [
+            "A+",
+            "Q+",
+            "E+",
+            "N+",
+            "P+",
+            "G+"
+          ],
+          [
+            "B+",
+            "W+",
+            "D-",
+            "I+",
+            "O+",
+            "H+"
+          ]
+        ],
+        "rejected": [
+          "Ochre"
+        ],
+        "rejectedByBox": {
+          "Ochre": [
+            {
+              "box": "Ochre",
+              "yes": true,
+              "kind": "same",
+              "a": "D",
+              "b": "Q",
+              "actual": false
+            },
+            {
+              "box": "Ochre",
+              "yes": false,
+              "kind": "turned",
+              "a": "D",
+              "b": "",
+              "actual": true
+            }
+          ]
+        },
+        "seams": [
+          {
+            "from": "A",
+            "to": "Q",
+            "row": 0,
+            "col": 1,
+            "ink": 92,
+            "fibres": 93,
+            "gap": 1,
+            "p": 0.9738038964981571,
+            "logP": -0.026545333908457907
+          },
+          {
+            "from": "Q",
+            "to": "E",
+            "row": 0,
+            "col": 2,
+            "ink": 63,
+            "fibres": 87,
+            "gap": 9,
+            "p": 0.8404464737337206,
+            "logP": -0.17382201199989245
+          },
+          {
+            "from": "E",
+            "to": "N",
+            "row": 0,
+            "col": 3,
+            "ink": 95,
+            "fibres": 78,
+            "gap": 2,
+            "p": 0.9578589228135614,
+            "logP": -0.04305477405420638
+          },
+          {
+            "from": "N",
+            "to": "P",
+            "row": 0,
+            "col": 4,
+            "ink": 88,
+            "fibres": 92,
+            "gap": 6,
+            "p": 0.9553722525695743,
+            "logP": -0.045654221184496434
+          },
+          {
+            "from": "P",
+            "to": "G",
+            "row": 0,
+            "col": 5,
+            "ink": 99,
+            "fibres": 88,
+            "gap": 4,
+            "p": 0.9708285576391239,
+            "logP": -0.029605388958391026
+          },
+          {
+            "from": "B",
+            "to": "W",
+            "row": 1,
+            "col": 1,
+            "ink": 97,
+            "fibres": 77,
+            "gap": 1,
+            "p": 0.9619932451213224,
+            "logP": -0.03874785004448986
+          },
+          {
+            "from": "W",
+            "to": "D",
+            "row": 1,
+            "col": 2,
+            "ink": 62,
+            "fibres": 62,
+            "gap": 7,
+            "p": 0.7234824461977762,
+            "logP": -0.32367899554387475
+          },
+          {
+            "from": "D",
+            "to": "I",
+            "row": 1,
+            "col": 3,
+            "ink": 95,
+            "fibres": 91,
+            "gap": 1,
+            "p": 0.9749909510127723,
+            "logP": -0.025327089039899935
+          },
+          {
+            "from": "I",
+            "to": "O",
+            "row": 1,
+            "col": 4,
+            "ink": 87,
+            "fibres": 90,
+            "gap": 1,
+            "p": 0.9647256128501112,
+            "logP": -0.03591155709058227
+          },
+          {
+            "from": "O",
+            "to": "H",
+            "row": 1,
+            "col": 5,
+            "ink": 73,
+            "fibres": 89,
+            "gap": 5,
+            "p": 0.9196225680644681,
+            "logP": -0.08379194521930762
+          }
+        ]
+      },
+      {
+        "key": "A+.Q+.E-.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+        "score": -0.8261391670435987,
+        "weight": 0.06389683711243123,
+        "denied": true,
+        "lines": [
+          "At dawn, the queen did not order the gates opened.",
+          "At dusk, the warden did indeed order the gates opened."
+        ],
+        "names": [
+          [
+            "A+",
+            "Q+",
+            "E-",
+            "N+",
+            "P+",
+            "G+"
+          ],
+          [
+            "B+",
+            "W+",
+            "D+",
+            "I+",
+            "O+",
+            "H+"
+          ]
+        ],
+        "rejected": [
+          "Ochre"
+        ],
+        "rejectedByBox": {
+          "Ochre": [
+            {
+              "box": "Ochre",
+              "yes": true,
+              "kind": "same",
+              "a": "D",
+              "b": "Q",
+              "actual": false
+            }
+          ]
+        },
+        "seams": [
+          {
+            "from": "A",
+            "to": "Q",
+            "row": 0,
+            "col": 1,
+            "ink": 92,
+            "fibres": 93,
+            "gap": 1,
+            "p": 0.9738038964981571,
+            "logP": -0.026545333908457907
+          },
+          {
+            "from": "Q",
+            "to": "E",
+            "row": 0,
+            "col": 2,
+            "ink": 63,
+            "fibres": 87,
+            "gap": 9,
+            "p": 0.8404464737337206,
+            "logP": -0.17382201199989245
+          },
+          {
+            "from": "E",
+            "to": "N",
+            "row": 0,
+            "col": 3,
+            "ink": 95,
+            "fibres": 78,
+            "gap": 2,
+            "p": 0.9578589228135614,
+            "logP": -0.04305477405420638
+          },
+          {
+            "from": "N",
+            "to": "P",
+            "row": 0,
+            "col": 4,
+            "ink": 88,
+            "fibres": 92,
+            "gap": 6,
+            "p": 0.9553722525695743,
+            "logP": -0.045654221184496434
+          },
+          {
+            "from": "P",
+            "to": "G",
+            "row": 0,
+            "col": 5,
+            "ink": 99,
+            "fibres": 88,
+            "gap": 4,
+            "p": 0.9708285576391239,
+            "logP": -0.029605388958391026
+          },
+          {
+            "from": "B",
+            "to": "W",
+            "row": 1,
+            "col": 1,
+            "ink": 97,
+            "fibres": 77,
+            "gap": 1,
+            "p": 0.9619932451213224,
+            "logP": -0.03874785004448986
+          },
+          {
+            "from": "W",
+            "to": "D",
+            "row": 1,
+            "col": 2,
+            "ink": 62,
+            "fibres": 62,
+            "gap": 7,
+            "p": 0.7234824461977762,
+            "logP": -0.32367899554387475
+          },
+          {
+            "from": "D",
+            "to": "I",
+            "row": 1,
+            "col": 3,
+            "ink": 95,
+            "fibres": 91,
+            "gap": 1,
+            "p": 0.9749909510127723,
+            "logP": -0.025327089039899935
+          },
+          {
+            "from": "I",
+            "to": "O",
+            "row": 1,
+            "col": 4,
+            "ink": 87,
+            "fibres": 90,
+            "gap": 1,
+            "p": 0.9647256128501112,
+            "logP": -0.03591155709058227
+          },
+          {
+            "from": "O",
+            "to": "H",
+            "row": 1,
+            "col": 5,
+            "ink": 73,
+            "fibres": 89,
+            "gap": 5,
+            "p": 0.9196225680644681,
+            "logP": -0.08379194521930762
+          }
+        ]
+      },
+      {
+        "key": "A+.Q+.E-.N+.P+.G+/B+.W+.D-.I+.O+.H+",
+        "score": -0.8261391670435987,
+        "weight": 0.06389683711243123,
+        "denied": true,
+        "lines": [
+          "At dawn, the queen did not order the gates opened.",
+          "At dusk, the warden did indeed order the gates opened."
+        ],
+        "names": [
+          [
+            "A+",
+            "Q+",
+            "E-",
+            "N+",
+            "P+",
+            "G+"
+          ],
+          [
+            "B+",
+            "W+",
+            "D-",
+            "I+",
+            "O+",
+            "H+"
+          ]
+        ],
+        "rejected": [
+          "Ochre"
+        ],
+        "rejectedByBox": {
+          "Ochre": [
+            {
+              "box": "Ochre",
+              "yes": true,
+              "kind": "same",
+              "a": "D",
+              "b": "Q",
+              "actual": false
+            },
+            {
+              "box": "Ochre",
+              "yes": false,
+              "kind": "turned",
+              "a": "D",
+              "b": "",
+              "actual": true
+            }
+          ]
+        },
+        "seams": [
+          {
+            "from": "A",
+            "to": "Q",
+            "row": 0,
+            "col": 1,
+            "ink": 92,
+            "fibres": 93,
+            "gap": 1,
+            "p": 0.9738038964981571,
+            "logP": -0.026545333908457907
+          },
+          {
+            "from": "Q",
+            "to": "E",
+            "row": 0,
+            "col": 2,
+            "ink": 63,
+            "fibres": 87,
+            "gap": 9,
+            "p": 0.8404464737337206,
+            "logP": -0.17382201199989245
+          },
+          {
+            "from": "E",
+            "to": "N",
+            "row": 0,
+            "col": 3,
+            "ink": 95,
+            "fibres": 78,
+            "gap": 2,
+            "p": 0.9578589228135614,
+            "logP": -0.04305477405420638
+          },
+          {
+            "from": "N",
+            "to": "P",
+            "row": 0,
+            "col": 4,
+            "ink": 88,
+            "fibres": 92,
+            "gap": 6,
+            "p": 0.9553722525695743,
+            "logP": -0.045654221184496434
+          },
+          {
+            "from": "P",
+            "to": "G",
+            "row": 0,
+            "col": 5,
+            "ink": 99,
+            "fibres": 88,
+            "gap": 4,
+            "p": 0.9708285576391239,
+            "logP": -0.029605388958391026
+          },
+          {
+            "from": "B",
+            "to": "W",
+            "row": 1,
+            "col": 1,
+            "ink": 97,
+            "fibres": 77,
+            "gap": 1,
+            "p": 0.9619932451213224,
+            "logP": -0.03874785004448986
+          },
+          {
+            "from": "W",
+            "to": "D",
+            "row": 1,
+            "col": 2,
+            "ink": 62,
+            "fibres": 62,
+            "gap": 7,
+            "p": 0.7234824461977762,
+            "logP": -0.32367899554387475
+          },
+          {
+            "from": "D",
+            "to": "I",
+            "row": 1,
+            "col": 3,
+            "ink": 95,
+            "fibres": 91,
+            "gap": 1,
+            "p": 0.9749909510127723,
+            "logP": -0.025327089039899935
+          },
+          {
+            "from": "I",
+            "to": "O",
+            "row": 1,
+            "col": 4,
+            "ink": 87,
+            "fibres": 90,
+            "gap": 1,
+            "p": 0.9647256128501112,
+            "logP": -0.03591155709058227
+          },
+          {
+            "from": "O",
+            "to": "H",
+            "row": 1,
+            "col": 5,
+            "ink": 73,
+            "fibres": 89,
+            "gap": 5,
+            "p": 0.9196225680644681,
+            "logP": -0.08379194521930762
+          }
+        ]
+      },
+      {
+        "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+        "score": -1.001487874980294,
+        "weight": 0.05361994755730105,
+        "denied": false,
+        "lines": [
+          "At dawn, the queen did indeed order the gates opened.",
+          "At dusk, the warden did not order the gates opened."
+        ],
+        "names": [
+          [
+            "A+",
+            "Q+",
+            "E+",
+            "I+",
+            "O+",
+            "H+"
+          ],
+          [
+            "B+",
+            "W+",
+            "D+",
+            "N+",
+            "P+",
+            "G+"
+          ]
+        ],
+        "rejected": [
+          "Ochre"
+        ],
+        "rejectedByBox": {
+          "Ochre": [
+            {
+              "box": "Ochre",
+              "yes": true,
+              "kind": "same",
+              "a": "D",
+              "b": "Q",
+              "actual": false
+            }
+          ]
+        },
+        "seams": [
+          {
+            "from": "A",
+            "to": "Q",
+            "row": 0,
+            "col": 1,
+            "ink": 92,
+            "fibres": 93,
+            "gap": 1,
+            "p": 0.9738038964981571,
+            "logP": -0.026545333908457907
+          },
+          {
+            "from": "Q",
+            "to": "E",
+            "row": 0,
+            "col": 2,
+            "ink": 63,
+            "fibres": 87,
+            "gap": 9,
+            "p": 0.8404464737337206,
+            "logP": -0.17382201199989245
+          },
+          {
+            "from": "E",
+            "to": "I",
+            "row": 0,
+            "col": 3,
+            "ink": 74,
+            "fibres": 86,
+            "gap": 2,
+            "p": 0.9300921431993191,
+            "logP": -0.07247161903386126
+          },
+          {
+            "from": "I",
+            "to": "O",
+            "row": 0,
+            "col": 4,
+            "ink": 87,
+            "fibres": 90,
+            "gap": 1,
+            "p": 0.9647256128501112,
+            "logP": -0.03591155709058227
+          },
+          {
+            "from": "O",
+            "to": "H",
+            "row": 0,
+            "col": 5,
+            "ink": 73,
+            "fibres": 89,
+            "gap": 5,
+            "p": 0.9196225680644681,
+            "logP": -0.08379194521930762
+          },
+          {
+            "from": "B",
+            "to": "W",
+            "row": 1,
+            "col": 1,
+            "ink": 97,
+            "fibres": 77,
+            "gap": 1,
+            "p": 0.9619932451213224,
+            "logP": -0.03874785004448986
+          },
+          {
+            "from": "W",
+            "to": "D",
+            "row": 1,
+            "col": 2,
+            "ink": 62,
+            "fibres": 62,
+            "gap": 7,
+            "p": 0.7234824461977762,
+            "logP": -0.32367899554387475
+          },
+          {
+            "from": "D",
+            "to": "N",
+            "row": 1,
+            "col": 3,
+            "ink": 84,
+            "fibres": 55,
+            "gap": 5,
+            "p": 0.8426033513978453,
+            "logP": -0.1712589519969405
+          },
+          {
+            "from": "N",
+            "to": "P",
+            "row": 1,
+            "col": 4,
+            "ink": 88,
+            "fibres": 92,
+            "gap": 6,
+            "p": 0.9553722525695743,
+            "logP": -0.045654221184496434
+          },
+          {
+            "from": "P",
+            "to": "G",
+            "row": 1,
+            "col": 5,
+            "ink": 99,
+            "fibres": 88,
+            "gap": 4,
+            "p": 0.9708285576391239,
+            "logP": -0.029605388958391026
+          }
+        ]
+      },
+      {
+        "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D-.N+.P+.G+",
+        "score": -1.001487874980294,
+        "weight": 0.05361994755730105,
+        "denied": false,
+        "lines": [
+          "At dawn, the queen did indeed order the gates opened.",
+          "At dusk, the warden did not order the gates opened."
+        ],
+        "names": [
+          [
+            "A+",
+            "Q+",
+            "E+",
+            "I+",
+            "O+",
+            "H+"
+          ],
+          [
+            "B+",
+            "W+",
+            "D-",
+            "N+",
+            "P+",
+            "G+"
+          ]
+        ],
+        "rejected": [
+          "Ochre"
+        ],
+        "rejectedByBox": {
+          "Ochre": [
+            {
+              "box": "Ochre",
+              "yes": true,
+              "kind": "same",
+              "a": "D",
+              "b": "Q",
+              "actual": false
+            },
+            {
+              "box": "Ochre",
+              "yes": false,
+              "kind": "turned",
+              "a": "D",
+              "b": "",
+              "actual": true
+            }
+          ]
+        },
+        "seams": [
+          {
+            "from": "A",
+            "to": "Q",
+            "row": 0,
+            "col": 1,
+            "ink": 92,
+            "fibres": 93,
+            "gap": 1,
+            "p": 0.9738038964981571,
+            "logP": -0.026545333908457907
+          },
+          {
+            "from": "Q",
+            "to": "E",
+            "row": 0,
+            "col": 2,
+            "ink": 63,
+            "fibres": 87,
+            "gap": 9,
+            "p": 0.8404464737337206,
+            "logP": -0.17382201199989245
+          },
+          {
+            "from": "E",
+            "to": "I",
+            "row": 0,
+            "col": 3,
+            "ink": 74,
+            "fibres": 86,
+            "gap": 2,
+            "p": 0.9300921431993191,
+            "logP": -0.07247161903386126
+          },
+          {
+            "from": "I",
+            "to": "O",
+            "row": 0,
+            "col": 4,
+            "ink": 87,
+            "fibres": 90,
+            "gap": 1,
+            "p": 0.9647256128501112,
+            "logP": -0.03591155709058227
+          },
+          {
+            "from": "O",
+            "to": "H",
+            "row": 0,
+            "col": 5,
+            "ink": 73,
+            "fibres": 89,
+            "gap": 5,
+            "p": 0.9196225680644681,
+            "logP": -0.08379194521930762
+          },
+          {
+            "from": "B",
+            "to": "W",
+            "row": 1,
+            "col": 1,
+            "ink": 97,
+            "fibres": 77,
+            "gap": 1,
+            "p": 0.9619932451213224,
+            "logP": -0.03874785004448986
+          },
+          {
+            "from": "W",
+            "to": "D",
+            "row": 1,
+            "col": 2,
+            "ink": 62,
+            "fibres": 62,
+            "gap": 7,
+            "p": 0.7234824461977762,
+            "logP": -0.32367899554387475
+          },
+          {
+            "from": "D",
+            "to": "N",
+            "row": 1,
+            "col": 3,
+            "ink": 84,
+            "fibres": 55,
+            "gap": 5,
+            "p": 0.8426033513978453,
+            "logP": -0.1712589519969405
+          },
+          {
+            "from": "N",
+            "to": "P",
+            "row": 1,
+            "col": 4,
+            "ink": 88,
+            "fibres": 92,
+            "gap": 6,
+            "p": 0.9553722525695743,
+            "logP": -0.045654221184496434
+          },
+          {
+            "from": "P",
+            "to": "G",
+            "row": 1,
+            "col": 5,
+            "ink": 99,
+            "fibres": 88,
+            "gap": 4,
+            "p": 0.9708285576391239,
+            "logP": -0.029605388958391026
+          }
+        ]
+      },
+      {
+        "key": "A+.Q+.E-.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+        "score": -1.001487874980294,
+        "weight": 0.05361994755730105,
+        "denied": false,
+        "lines": [
+          "At dawn, the queen did indeed order the gates opened.",
+          "At dusk, the warden did not order the gates opened."
+        ],
+        "names": [
+          [
+            "A+",
+            "Q+",
+            "E-",
+            "I+",
+            "O+",
+            "H+"
+          ],
+          [
+            "B+",
+            "W+",
+            "D+",
+            "N+",
+            "P+",
+            "G+"
+          ]
+        ],
+        "rejected": [
+          "Ochre"
+        ],
+        "rejectedByBox": {
+          "Ochre": [
+            {
+              "box": "Ochre",
+              "yes": true,
+              "kind": "same",
+              "a": "D",
+              "b": "Q",
+              "actual": false
+            }
+          ]
+        },
+        "seams": [
+          {
+            "from": "A",
+            "to": "Q",
+            "row": 0,
+            "col": 1,
+            "ink": 92,
+            "fibres": 93,
+            "gap": 1,
+            "p": 0.9738038964981571,
+            "logP": -0.026545333908457907
+          },
+          {
+            "from": "Q",
+            "to": "E",
+            "row": 0,
+            "col": 2,
+            "ink": 63,
+            "fibres": 87,
+            "gap": 9,
+            "p": 0.8404464737337206,
+            "logP": -0.17382201199989245
+          },
+          {
+            "from": "E",
+            "to": "I",
+            "row": 0,
+            "col": 3,
+            "ink": 74,
+            "fibres": 86,
+            "gap": 2,
+            "p": 0.9300921431993191,
+            "logP": -0.07247161903386126
+          },
+          {
+            "from": "I",
+            "to": "O",
+            "row": 0,
+            "col": 4,
+            "ink": 87,
+            "fibres": 90,
+            "gap": 1,
+            "p": 0.9647256128501112,
+            "logP": -0.03591155709058227
+          },
+          {
+            "from": "O",
+            "to": "H",
+            "row": 0,
+            "col": 5,
+            "ink": 73,
+            "fibres": 89,
+            "gap": 5,
+            "p": 0.9196225680644681,
+            "logP": -0.08379194521930762
+          },
+          {
+            "from": "B",
+            "to": "W",
+            "row": 1,
+            "col": 1,
+            "ink": 97,
+            "fibres": 77,
+            "gap": 1,
+            "p": 0.9619932451213224,
+            "logP": -0.03874785004448986
+          },
+          {
+            "from": "W",
+            "to": "D",
+            "row": 1,
+            "col": 2,
+            "ink": 62,
+            "fibres": 62,
+            "gap": 7,
+            "p": 0.7234824461977762,
+            "logP": -0.32367899554387475
+          },
+          {
+            "from": "D",
+            "to": "N",
+            "row": 1,
+            "col": 3,
+            "ink": 84,
+            "fibres": 55,
+            "gap": 5,
+            "p": 0.8426033513978453,
+            "logP": -0.1712589519969405
+          },
+          {
+            "from": "N",
+            "to": "P",
+            "row": 1,
+            "col": 4,
+            "ink": 88,
+            "fibres": 92,
+            "gap": 6,
+            "p": 0.9553722525695743,
+            "logP": -0.045654221184496434
+          },
+          {
+            "from": "P",
+            "to": "G",
+            "row": 1,
+            "col": 5,
+            "ink": 99,
+            "fibres": 88,
+            "gap": 4,
+            "p": 0.9708285576391239,
+            "logP": -0.029605388958391026
+          }
+        ]
+      },
+      {
+        "key": "A+.Q+.E-.I+.O+.H+/B+.W+.D-.N+.P+.G+",
+        "score": -1.001487874980294,
+        "weight": 0.05361994755730105,
+        "denied": false,
+        "lines": [
+          "At dawn, the queen did indeed order the gates opened.",
+          "At dusk, the warden did not order the gates opened."
+        ],
+        "names": [
+          [
+            "A+",
+            "Q+",
+            "E-",
+            "I+",
+            "O+",
+            "H+"
+          ],
+          [
+            "B+",
+            "W+",
+            "D-",
+            "N+",
+            "P+",
+            "G+"
+          ]
+        ],
+        "rejected": [
+          "Ochre"
+        ],
+        "rejectedByBox": {
+          "Ochre": [
+            {
+              "box": "Ochre",
+              "yes": true,
+              "kind": "same",
+              "a": "D",
+              "b": "Q",
+              "actual": false
+            },
+            {
+              "box": "Ochre",
+              "yes": false,
+              "kind": "turned",
+              "a": "D",
+              "b": "",
+              "actual": true
+            }
+          ]
+        },
+        "seams": [
+          {
+            "from": "A",
+            "to": "Q",
+            "row": 0,
+            "col": 1,
+            "ink": 92,
+            "fibres": 93,
+            "gap": 1,
+            "p": 0.9738038964981571,
+            "logP": -0.026545333908457907
+          },
+          {
+            "from": "Q",
+            "to": "E",
+            "row": 0,
+            "col": 2,
+            "ink": 63,
+            "fibres": 87,
+            "gap": 9,
+            "p": 0.8404464737337206,
+            "logP": -0.17382201199989245
+          },
+          {
+            "from": "E",
+            "to": "I",
+            "row": 0,
+            "col": 3,
+            "ink": 74,
+            "fibres": 86,
+            "gap": 2,
+            "p": 0.9300921431993191,
+            "logP": -0.07247161903386126
+          },
+          {
+            "from": "I",
+            "to": "O",
+            "row": 0,
+            "col": 4,
+            "ink": 87,
+            "fibres": 90,
+            "gap": 1,
+            "p": 0.9647256128501112,
+            "logP": -0.03591155709058227
+          },
+          {
+            "from": "O",
+            "to": "H",
+            "row": 0,
+            "col": 5,
+            "ink": 73,
+            "fibres": 89,
+            "gap": 5,
+            "p": 0.9196225680644681,
+            "logP": -0.08379194521930762
+          },
+          {
+            "from": "B",
+            "to": "W",
+            "row": 1,
+            "col": 1,
+            "ink": 97,
+            "fibres": 77,
+            "gap": 1,
+            "p": 0.9619932451213224,
+            "logP": -0.03874785004448986
+          },
+          {
+            "from": "W",
+            "to": "D",
+            "row": 1,
+            "col": 2,
+            "ink": 62,
+            "fibres": 62,
+            "gap": 7,
+            "p": 0.7234824461977762,
+            "logP": -0.32367899554387475
+          },
+          {
+            "from": "D",
+            "to": "N",
+            "row": 1,
+            "col": 3,
+            "ink": 84,
+            "fibres": 55,
+            "gap": 5,
+            "p": 0.8426033513978453,
+            "logP": -0.1712589519969405
+          },
+          {
+            "from": "N",
+            "to": "P",
+            "row": 1,
+            "col": 4,
+            "ink": 88,
+            "fibres": 92,
+            "gap": 6,
+            "p": 0.9553722525695743,
+            "logP": -0.045654221184496434
+          },
+          {
+            "from": "P",
+            "to": "G",
+            "row": 1,
+            "col": 5,
+            "ink": 99,
+            "fibres": 88,
+            "gap": 4,
+            "p": 0.9708285576391239,
+            "logP": -0.029605388958391026
+          }
+        ]
+      }
+    ],
+    "contrast": "A+.Q+.D+.N+.P+.G+/B+.W+.E+.I+.O+.H+",
+    "strongestDenial": {
+      "key": "A+.Q+.D+.N+.P+.G+/B+.W+.E+.I+.O+.H+",
+      "score": -0.6220953725295842,
+      "weight": 0.07836000502586041,
+      "lines": [
+        "At dawn, the queen did not order the gates opened.",
+        "At dusk, the warden did indeed order the gates opened."
+      ]
+    },
+    "strongestAffirmation": {
+      "key": "A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+",
+      "score": -0.4467466645928889,
+      "weight": 0.09337861570856636,
+      "lines": [
+        "At dawn, the queen did indeed order the gates opened.",
+        "At dusk, the warden did not order the gates opened."
+      ]
+    },
+    "comparison": {
+      "changedPositions": [
+        {
+          "row": 0,
+          "col": 3,
+          "from": "N+",
+          "to": "I+"
+        },
+        {
+          "row": 0,
+          "col": 4,
+          "from": "P+",
+          "to": "O+"
+        },
+        {
+          "row": 0,
+          "col": 5,
+          "from": "G+",
+          "to": "H+"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "from": "I+",
+          "to": "N+"
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "from": "O+",
+          "to": "P+"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "from": "H+",
+          "to": "G+"
+        }
+      ],
+      "seamDiffs": [
+        {
+          "row": 0,
+          "col": 3,
+          "aSeam": "D->N",
+          "bSeam": "D->I",
+          "aLogP": -0.1712589519969405,
+          "bLogP": -0.025327089039899935,
+          "diff": -0.14593186295704055
+        },
+        {
+          "row": 0,
+          "col": 5,
+          "aSeam": "P->G",
+          "bSeam": "O->H",
+          "aLogP": -0.029605388958391026,
+          "bLogP": -0.08379194521930762,
+          "diff": 0.05418655626091659
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "aSeam": "O->H",
+          "bSeam": "P->G",
+          "aLogP": -0.08379194521930762,
+          "bLogP": -0.029605388958391026,
+          "diff": -0.05418655626091659
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "aSeam": "E->I",
+          "bSeam": "E->N",
+          "aLogP": -0.07247161903386126,
+          "bLogP": -0.04305477405420638,
+          "diff": -0.029416844979654883
+        },
+        {
+          "row": 0,
+          "col": 4,
+          "aSeam": "N->P",
+          "bSeam": "I->O",
+          "aLogP": -0.045654221184496434,
+          "bLogP": -0.03591155709058227,
+          "diff": -0.009742664093914166
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "aSeam": "I->O",
+          "bSeam": "N->P",
+          "aLogP": -0.03591155709058227,
+          "bLogP": -0.045654221184496434,
+          "diff": 0.009742664093914166
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "aSeam": "A->Q",
+          "bSeam": "A->Q",
+          "aLogP": -0.026545333908457907,
+          "bLogP": -0.026545333908457907,
+          "diff": 0
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "aSeam": "Q->D",
+          "bSeam": "Q->D",
+          "aLogP": -0.05714406711288574,
+          "bLogP": -0.05714406711288574,
+          "diff": 0
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "aSeam": "B->W",
+          "bSeam": "B->W",
+          "aLogP": -0.03874785004448986,
+          "bLogP": -0.03874785004448986,
+          "diff": 0
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "aSeam": "W->E",
+          "bSeam": "W->E",
+          "aLogP": -0.0609644379801717,
+          "bLogP": -0.0609644379801717,
+          "diff": 0
+        }
+      ]
+    },
+    "witnessDiff": {
+      "changedPositions": [
+        {
+          "row": 0,
+          "col": 3,
+          "from": "I+",
+          "to": "N+"
+        },
+        {
+          "row": 0,
+          "col": 4,
+          "from": "O+",
+          "to": "P+"
+        },
+        {
+          "row": 0,
+          "col": 5,
+          "from": "H+",
+          "to": "G+"
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "from": "N+",
+          "to": "I+"
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "from": "P+",
+          "to": "O+"
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "from": "G+",
+          "to": "H+"
+        }
+      ],
+      "seamDiffs": [
+        {
+          "row": 0,
+          "col": 3,
+          "aSeam": "D->I",
+          "bSeam": "D->N",
+          "aLogP": -0.025327089039899935,
+          "bLogP": -0.1712589519969405,
+          "diff": 0.14593186295704055
+        },
+        {
+          "row": 0,
+          "col": 5,
+          "aSeam": "O->H",
+          "bSeam": "P->G",
+          "aLogP": -0.08379194521930762,
+          "bLogP": -0.029605388958391026,
+          "diff": -0.05418655626091659
+        },
+        {
+          "row": 1,
+          "col": 5,
+          "aSeam": "P->G",
+          "bSeam": "O->H",
+          "aLogP": -0.029605388958391026,
+          "bLogP": -0.08379194521930762,
+          "diff": 0.05418655626091659
+        },
+        {
+          "row": 1,
+          "col": 3,
+          "aSeam": "E->N",
+          "bSeam": "E->I",
+          "aLogP": -0.04305477405420638,
+          "bLogP": -0.07247161903386126,
+          "diff": 0.029416844979654883
+        },
+        {
+          "row": 0,
+          "col": 4,
+          "aSeam": "I->O",
+          "bSeam": "N->P",
+          "aLogP": -0.03591155709058227,
+          "bLogP": -0.045654221184496434,
+          "diff": 0.009742664093914166
+        },
+        {
+          "row": 1,
+          "col": 4,
+          "aSeam": "N->P",
+          "bSeam": "I->O",
+          "aLogP": -0.045654221184496434,
+          "bLogP": -0.03591155709058227,
+          "diff": -0.009742664093914166
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "aSeam": "A->Q",
+          "bSeam": "A->Q",
+          "aLogP": -0.026545333908457907,
+          "bLogP": -0.026545333908457907,
+          "diff": 0
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "aSeam": "Q->D",
+          "bSeam": "Q->D",
+          "aLogP": -0.05714406711288574,
+          "bLogP": -0.05714406711288574,
+          "diff": 0
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "aSeam": "B->W",
+          "bSeam": "B->W",
+          "aLogP": -0.03874785004448986,
+          "bLogP": -0.03874785004448986,
+          "diff": 0
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "aSeam": "W->E",
+          "bSeam": "W->E",
+          "aLogP": -0.0609644379801717,
+          "bLogP": -0.0609644379801717,
+          "diff": 0
+        }
+      ]
+    },
+    "museumLabel": "The evidence remains disputed: 16 surviving reconstruction(s) deny and 16 affirm the queen's order (32 total) under opening legacy evidence alone. Both readings survive; no categorical inscription is warranted. This finding concerns the text alone, not a historical verdict on the queen's conduct."
+  }
+}
