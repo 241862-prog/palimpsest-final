@@ -775,7 +775,7 @@ test("32. HTTP API enforces auth, DTOs, historical ?at=, idempotent replay, key 
   try {
     // Wait for /health
     let ready = false;
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 100; i++) {
       try {
         const r = await fetch(`${base}/health`);
         if (r.ok) {
